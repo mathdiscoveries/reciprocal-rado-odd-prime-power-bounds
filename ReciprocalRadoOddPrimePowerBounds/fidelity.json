@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "kind": "ourotrix-fidelity",
+  "target": "ReciprocalRadoOddPrimePowerBounds",
+  "spec_module": "Challenge",
+  "source_doc": "note-d2-tight.md",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "sources_sha256": "8afe2dae8d6339aa530078b68522c3bde54bbe4568bbb309d971656fbe2aeff1",
+  "packet_sha256": "a2920f44002a3b5b66e4c62c5b857cb2faefa32c4577bb0c54f97821aefcd80b",
+  "first_reading_sha256": "12ffb6b6c44a0227bab78fe7084ebfd88e46dc80a6e7831d442e52576b2907b0",
+  "spec_author": {
+    "model": "gemini (via agy)",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "date": "2026-12-01"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "odd_upper",
+      "informal_statement": "For every odd integer k ≥ 7, every 2-colouring of [1, 3k² + 3k] has a monochromatic solution of 1/y = 1/x_1 + … + 1/x_k (the x_i need not be distinct).",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.odd_upper",
+      "lean_statement_sha256": "30f07b8453561395b49366a436ea94a2cefed313a0a854b42f80ef232af3c409",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous",
+      "notes": "Same k-range (Odd k, 7 ≤ k), same board [1, 3k² + 3k], same equation in ℚ with ordered k-tuples allowing repeats; Forces quantifies over c : ℕ → Bool but HasMonoSolution only reads [1, N], so it is every 2-colouring of the board. No extra hypothesis."
+    },
+    {
+      "claim_id": "f2_upper",
+      "informal_statement": "f_2(k) ≤ 3k² + 3k for every odd k ≥ 7.",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.f2_upper",
+      "lean_statement_sha256": "9eeee6c5f472179c98aa0aa6633e9c9b65f71e5b1d4d45fbfbf4b2e738539012",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous",
+      "notes": "Forces k is upward closed (Forces.mono), so 'least forcing board ≤ 3k² + 3k' is exactly 'every n ≥ 3k² + 3k forces'; the Lean states that form, independent of IsF2 existence."
+    },
+    {
+      "claim_id": "prop2_board",
+      "informal_statement": "Let k ≥ 7 be odd, N ≥ 3k², and c a 2-colouring of [1, N] with no monochromatic solution. Then c(3) = c(4) ≠ c(2).",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.prop2_board",
+      "lean_statement_sha256": "821b0b3bfa736a92bf4fb73a93516086a06c049d39eb8154fc3b1c87a93d2dc7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+      "notes": "Hypotheses Odd k, 7 ≤ k, 3k² ≤ N, ¬HasMonoSolution k N c; conclusion c 3 = c 4 ∧ c 3 ≠ c 2, which is c(3) = c(4) ≠ c(2). Witness is a kernel proof that the k = 7 Theorem 3.1 colouring of [1, 147] has no monochromatic solution. Like the note's own statement, the hypothesis is empty at odd k with f_2(k) = 3k² (e.g. k = 15, 21 per note §4); this is a property of the mathematics, not of the encoding."
+    },
+    {
+      "claim_id": "remark26_forced_colours",
+      "informal_statement": "With N ≥ 3k² and no monochromatic solution, c(3) = c(4) = X and c(2) = X′. Steps 1 to 3 and 5 to 8 of Chain 3 use numbers ≤ 2k(k+1) and give c(3k) = c(2k(k+1)) = c((k+1)²) = c((k+1)(k+3)/2) = c(3(k+1)) = X′ and c(2k) = c(2(k+1)) = X. Steps 29 to 33 show c(6) = X′ is impossible, so c(6) = X.",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours",
+      "lean_statement_sha256": "1267661f38c8832ca36399e42717a37beee61b0204e5c2fbc80076d76129f8e6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous",
+      "notes": "With two colours and c 2 ≠ c 3 (Prop. 2), X = c 3 and X′ = c 2; the eight conjuncts are exactly the five X′ and three X colours of the remark. (k+1)(k+3)/2 is encoded division-free as ∀ m, 2m = (k+1)(k+3) → c m = c 2, equivalent since (k+1)(k+3) is even for odd k (exactly one such m). Every label is ≤ 2k(k+1) ≤ 3k² ≤ N."
+    },
+    {
+      "claim_id": "lower_general",
+      "informal_statement": "f_2(k) ≥ 3k² for k ≥ 3 is Gaiser and Ramezanpour, arXiv:2607.04373v1, Theorem 1.1(ii)",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.lower_general",
+      "lean_statement_sha256": "393991f5f1f967769316550477d38ba6b2eb095b5011447a877e470263441601",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous",
+      "notes": "¬Forces k n for every n < 3k² and every k ≥ 3 is exactly f_2(k) ≥ 3k² at every k ≥ 3, the cited statement. The note cites it; the library proves it in Lean (LowerBounds.lower_general_proof)."
+    },
+    {
+      "claim_id": "lower_odd_prime_power",
+      "informal_statement": "f_2(k) ≥ 3k² + 1 at every odd prime power k is the same source's Theorem 3.1",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power",
+      "lean_statement_sha256": "93db37385c31f460268588978a51af834adf816b40765b8a9c22af5e01243376",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous",
+      "notes": "Odd k ∧ IsPrimePow k is exactly k = p^m with p an odd prime, m ≥ 1; ¬Forces k n for all n ≤ 3k² is f_2(k) ≥ 3k² + 1. Covers k = 3, 5 as the cited statement does."
+    },
+    {
+      "claim_id": "lower_red_tail",
+      "informal_statement": "f_2(k) ≥ 3k² + e*(k) at every odd prime power k ≥ 3 is statement (a) of the pod's note-d1",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.lower_red_tail",
+      "lean_statement_sha256": "23835c69913a152b5cfb07581a12f48f4315c9c36a9dacc459be245d491ac37d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous",
+      "notes": "IsEStar k · has exactly one solution for every k (IsEStar.unique, exists_unique_isEStar), so ∃ e, IsEStar k e ∧ ∀ n < 3k² + e, ¬Forces k n pins e = e*(k): no board below 3k² + e*(k) forces. IsEStar matches the note's §1 definition of e*(k) (least e in {1, …, k − 1} with a red-tail witness, else k)."
+    },
+    {
+      "claim_id": "cor3_odd",
+      "informal_statement": "For every odd k ≥ 7, 3k² ≤ f_2(k) ≤ 3k² + 3k",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.cor3_odd",
+      "lean_statement_sha256": "bee406bea760881bde1c8ef23c1b3af4168f8ccd73dd90dab41fa4e328059292",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous",
+      "notes": "∃! n, IsF2 k n makes f_2(k) well defined (the note presupposes this); both bounds are then stated for that value, non-strict, in ℕ with no subtraction."
+    },
+    {
+      "claim_id": "cor3_odd_prime_power",
+      "informal_statement": "For every odd prime power k ≥ 7, 3k² + 1 ≤ f_2(k) ≤ 3k² + 3k.",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power",
+      "lean_statement_sha256": "b83378b8a6db44f2969189879b0c12fc4a663fdca5d260d631eff227be311036",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+      "notes": "Odd k ∧ IsPrimePow k ∧ 7 ≤ k is 'odd prime power k ≥ 7'; well-definedness plus both bounds, exactly as written."
+    },
+    {
+      "claim_id": "cor3_red_tail",
+      "informal_statement": "Assuming note-d1 (a), for every odd prime power k ≥ 7, 3k² + e*(k) ≤ f_2(k) ≤ 3k² + 3k, so e*(k) ≤ f_2(k) − 3k² ≤ 3k.",
+      "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail",
+      "lean_statement_sha256": "07a213bf8cc3a9cd1290adbe3939b6aab60bceb6d6a59cc6525666a5523cc39f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous",
+      "notes": "Conclusion matches exactly (the subtraction form follows additively over ℕ). The hypothesis 'Assuming note-d1 (a)' is dropped because it is itself the Challenge theorem lower_red_tail, so the Lean is the note's consequent with its stated hypothesis discharged inside the same spec: not weaker, same objects. Public text must call the Lean unconditional while the note's prose calls the display conditional."
+    }
+  ],
+  "definitions_reviewed": [
+    "ReciprocalRadoOddPrimePowerBounds.Forces",
+    "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution",
+    "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness",
+    "ReciprocalRadoOddPrimePowerBounds.IsEStar",
+    "ReciprocalRadoOddPrimePowerBounds.IsF2",
+    "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+    "ReciprocalRadoOddPrimePowerBounds.IsSolution"
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+      "justification": "Benign. HDiv.hDiv is ℚ field division after Nat.cast (value_typed: 1 / (3 * (↑k : ℚ)) and 1 / (↑(x i) : ℚ)), never truncating ℕ division. ℚ's 1/0 = 0 cannot fire: the conjunct 1 ≤ k makes 3·↑k ≠ 0, and 3k + 1 ≤ x i makes every ↑(x i) ≥ 4. The guard 1 ≤ k only removes the degenerate k = 0 case, outside the note's k ≥ 3."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+      "justification": "Benign. HDiv.hDiv is ℚ field division after Nat.cast (value_typed: 1 / (↑y : ℚ) and 1 / (↑(x i) : ℚ)), never truncating ℕ division. ℚ's 1/0 = 0 cannot fire: the conjuncts 1 ≤ y and 1 ≤ x i make every denominator positive, matching the note's 'tuple of positive integers'."
+    }
+  ],
+  "out_of_scope": [
+    "ReciprocalRadoOddPrimePowerBounds.SplitStatementOne (SplitSpec.lean, statement-only sibling, not in Challenge.lean)",
+    "ReciprocalRadoOddPrimePowerBounds.SplitStatementFive (SplitSpec.lean, statement-only sibling, not in Challenge.lean)"
+  ],
+  "verdict": "PASS"
+}

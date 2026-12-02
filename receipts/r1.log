@@ -1,0 +1,93 @@
+✔ [9048/9049] Built ReciprocalRadoOddPrimePowerBounds.Sanity (786s)
+✖ [9049/9049] Building ReciprocalRadoOddPrimePowerBounds.OddUpper (1666s)
+trace: .> LEAN_PATH=/Users/tyler/repos/ourotrix/.runs/mathlib-packages/Cli/.lake/build/lib/lean:/Users/tyler/repos/ourotrix/.runs/mathlib-packages/batteries/.lake/build/lib/lean:/Users/tyler/repos/ourotrix/.runs/mathlib-packages/Qq/.lake/build/lib/lean:/Users/tyler/repos/ourotrix/.runs/mathlib-packages/aesop/.lake/build/lib/lean:/Users/tyler/repos/ourotrix/.runs/mathlib-packages/proofwidgets/.lake/build/lib/lean:/Users/tyler/repos/ourotrix/.runs/mathlib-packages/importGraph/.lake/build/lib/lean:/Users/tyler/repos/ourotrix/.runs/mathlib-packages/LeanSearchClient/.lake/build/lib/lean:/Users/tyler/repos/ourotrix/.runs/mathlib-packages/plausible/.lake/build/lib/lean:/Users/tyler/repos/ourotrix/.runs/mathlib-packages/mathlib/.lake/build/lib/lean:/Users/tyler/labs/e2e-v1/pods/reciprocal-rado-odd-prime-power-bounds/lean/.lake/build/lib/lean /Users/tyler/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /Users/tyler/labs/e2e-v1/pods/reciprocal-rado-odd-prime-power-bounds/lean/ReciprocalRadoOddPrimePowerBounds/OddUpper.lean -o /Users/tyler/labs/e2e-v1/pods/reciprocal-rado-odd-prime-power-bounds/lean/.lake/build/lib/lean/ReciprocalRadoOddPrimePowerBounds/OddUpper.olean -i /Users/tyler/labs/e2e-v1/pods/reciprocal-rado-odd-prime-power-bounds/lean/.lake/build/lib/lean/ReciprocalRadoOddPrimePowerBounds/OddUpper.ilean -c /Users/tyler/labs/e2e-v1/pods/reciprocal-rado-odd-prime-power-bounds/lean/.lake/build/ir/ReciprocalRadoOddPrimePowerBounds/OddUpper.c --setup /Users/tyler/labs/e2e-v1/pods/reciprocal-rado-odd-prime-power-bounds/lean/.lake/build/ir/ReciprocalRadoOddPrimePowerBounds/OddUpper.setup.json --json
+error: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:54:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.map (fun d => 1 / d) do
+      let a ← List.flatMap (fun p => List.replicate p.1 p.2) l
+      pure ↑a).sum
+in the target expression
+  (List.map (fun d => 1 / d) do
+        let a ← List.replicate p.1 p.2 ++ List.flatMap (fun p => List.replicate p.1 p.2) l
+        pure ↑a).sum =
+    ↑p.1 / ↑p.2 + (List.map (fun p => ↑p.1 / ↑p.2) l).sum
+
+case cons
+p : ℕ × ℕ
+l : List (ℕ × ℕ)
+ih :
+  (List.map (fun d => 1 / d) do
+        let a ← List.flatMap (fun p => List.replicate p.1 p.2) l
+        pure ↑a).sum =
+    (List.map (fun p => ↑p.1 / ↑p.2) l).sum
+⊢ (List.map (fun d => 1 / d) do
+        let a ← List.replicate p.1 p.2 ++ List.flatMap (fun p => List.replicate p.1 p.2) l
+        pure ↑a).sum =
+    ↑p.1 / ↑p.2 + (List.map (fun p => ↑p.1 / ↑p.2) l).sum
+warning: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:51:42: This simp argument is unused:
+  List.map_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [expand, List.flatMap_cons, List.sum_append, List.map_replicate, List.sum_replicate, nsmul_eq_mul,
+    List.map_cons, List.sum_cons] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:51:59: This simp argument is unused:
+  List.sum_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [expand, List.flatMap_cons, List.map_append, List.map_replicate, List.sum_replicate, nsmul_eq_mul,
+    List.map_cons, List.sum_cons] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:52:6: This simp argument is unused:
+  List.map_replicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [expand, List.flatMap_cons, List.map_append, List.sum_append, List.sum_replicate, nsmul_eq_mul,
+    List.map_cons, List.sum_cons] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:52:26: This simp argument is unused:
+  List.sum_replicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [expand, List.flatMap_cons, List.map_append, List.sum_append, List.map_replicate, nsmul_eq_mul,
+    List.map_cons, List.sum_cons] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:52:46: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [expand, List.flatMap_cons, List.map_append, List.sum_append, List.map_replicate,
+    List.sum_replicate, List.map_cons, List.sum_cons] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:73:2: Type mismatch
+  Eq.symm (Fin.sum_univ_fun_getElem L fun d => 1 / ↑d)
+has type
+  (List.map (fun (d : ℕ) => 1 / ↑d) L).sum = ∑ i, 1 / ↑L[↑i]
+but is expected to have type
+  (List.map (fun (d : ℚ) => 1 / d) do
+        let a ← L
+        pure ↑a).sum =
+    ∑ i, 1 / ↑((fun i => L[↑i]) i)
+error: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:467:59: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:467:59: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:392:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: ReciprocalRadoOddPrimePowerBounds/OddUpper.lean:793:8: (kernel) unknown constant 'ReciprocalRadoOddPrimePowerBounds.OddUpper.chain3'
+Some required targets logged failures:
+- ReciprocalRadoOddPrimePowerBounds.OddUpper
+error: build failed

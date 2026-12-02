@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ReciprocalRadoOddPrimePowerBounds.odd_upper",
+    "ReciprocalRadoOddPrimePowerBounds.f2_upper",
+    "ReciprocalRadoOddPrimePowerBounds.prop2_board",
+    "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours",
+    "ReciprocalRadoOddPrimePowerBounds.lower_general",
+    "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power",
+    "ReciprocalRadoOddPrimePowerBounds.lower_red_tail",
+    "ReciprocalRadoOddPrimePowerBounds.cor3_odd",
+    "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power",
+    "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

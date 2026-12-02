@@ -1,0 +1,16 @@
+{
+  "packet_sha256": "a2920f44002a3b5b66e4c62c5b857cb2faefa32c4577bb0c54f97821aefcd80b",
+  "backtranslation_sha256": "0c221dad9267293fda8695fb4e29942c0054f7ff2126977abfeb441dc690dfe4",
+  "family": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "xhigh",
+  "session_id": "092409bf-b662-47e5-ac6b-08802e2a3162",
+  "started": "2026-12-01T04:18:43-0700",
+  "finished": "2026-12-01T04:27:27-0700",
+  "exit": 0,
+  "blindness_violations": 0,
+  "counts": {
+    "theorems": 10,
+    "definitions": 7
+  }
+}

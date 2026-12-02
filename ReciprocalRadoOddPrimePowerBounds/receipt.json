@@ -1,0 +1,1370 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "ReciprocalRadoOddPrimePowerBounds/Verify.lean",
+  "declarations_verified": 12,
+  "axioms_stdout_sha256": "f071f0bb4a8e31e482894e4b906ea062c054943b6e89ec67be2aaa4e3aac47fa",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 62,
+      "kind": "division_operator",
+      "declaration": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+      "snippet": "(1 : ℚ) / (3 * k) = ∑ i, (1 : ℚ) / x i",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 41,
+      "kind": "division_operator",
+      "declaration": "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+      "snippet": "(1 : ℚ) / y = ∑ i, (1 : ℚ) / x i",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 10,
+    "exact_lean_claims": 10,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 10,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "10 of 10 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "cff7ab3a9ef5a2924e76c54b909e82892702934fd806e857bf2242c5e2e9d334",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       ReciprocalRadoOddPrimePowerBounds.Forces k         (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       ∀ (n : Nat),         instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k)) n →           ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) → And (Eq (c 3) (c 4)) (Ne (c 3) (c 2))",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →             And (Eq (c (instHMul.hMul 3 k)) (c 2))               (And (Eq (c (instHMul.hMul (instHMul.hMul 2 k) (instHAdd.hAdd k 1))) (c 2))                 (And (Eq (c (instHPow.hPow (instHAdd.hAdd k 1) 2)) (c 2))                   (And                     (∀ (m : Nat),                       Eq (instHMul.hMul 2 m) (instHMul.hMul (instHAdd.hAdd k 1) (instHAdd.hAdd k 3)) → Eq (c m) (c 2))                     (And (Eq (c (instHMul.hMul 3 (instHAdd.hAdd k 1))) (c 2))                       (And (Eq (c (instHMul.hMul 2 k)) (c 3))                         (And (Eq (c (instHMul.hMul 2 (instHAdd.hAdd k 1))) (c 3)) (Eq (c 6) (c 3))))))))",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∀ (k n : Nat),   instLENat.le 3 k →     instLTNat.lt n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∀ (k n : Nat),   Odd k →     IsPrimePow k →       instLENat.le n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∀ (k : Nat),   Odd k →     IsPrimePow k →       Exists fun e =>         And (ReciprocalRadoOddPrimePowerBounds.IsEStar k e)           (∀ (n : Nat),             instLTNat.lt n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) e) →               Not (ReciprocalRadoOddPrimePowerBounds.Forces k n))",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)         (∀ (n : Nat),           ReciprocalRadoOddPrimePowerBounds.IsF2 k n →             And (instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) n)               (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))))",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∀ (k : Nat),   Odd k →     IsPrimePow k →       instLENat.le 7 k →         And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)           (∀ (n : Nat),             ReciprocalRadoOddPrimePowerBounds.IsF2 k n →               And (instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) 1) n)                 (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))))",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∀ (k : Nat),   Odd k →     IsPrimePow k →       instLENat.le 7 k →         And (ExistsUnique fun e => ReciprocalRadoOddPrimePowerBounds.IsEStar k e)           (And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)             (∀ (e n : Nat),               ReciprocalRadoOddPrimePowerBounds.IsEStar k e →                 ReciprocalRadoOddPrimePowerBounds.IsF2 k n →                   And (instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) e) n)                     (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k)))))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.mainStatement": "ReciprocalRadoOddPrimePowerBounds.MainStatement",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.f2Statement": "ReciprocalRadoOddPrimePowerBounds.F2Statement"
+    },
+    "trusted_definition_surface": [
+      "ReciprocalRadoOddPrimePowerBounds.F2Statement (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.Forces (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.IsEStar (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.IsF2 (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.IsSolution (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.MainStatement (ReciprocalRadoOddPrimePowerBounds.Defs)"
+    ],
+    "custom_definition_count": 9,
+    "spec_comparator_checked": 17,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∀ (k : ℕ), Odd k → 7 ≤ k → ReciprocalRadoOddPrimePowerBounds.Forces k (3 * k ^ 2 + 3 * k)",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∀ (k : ℕ), Odd k → 7 ≤ k → ∀ (n : ℕ), 3 * k ^ 2 + 3 * k ≤ n → ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∀ (k N : ℕ), Odd k → 7 ≤ k → 3 * k ^ 2 ≤ N → ∀ (c : ℕ → Bool), ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c → c 3 = c 4 ∧ c 3 ≠ c 2",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∀ (k N : ℕ), Odd k → 7 ≤ k → 3 * k ^ 2 ≤ N → ∀ (c : ℕ → Bool), ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c → c (3 * k) = c 2 ∧ c (2 * k * (k + 1)) = c 2 ∧ c ((k + 1) ^ 2) = c 2 ∧ (∀ (m : ℕ), 2 * m = (k + 1) * (k + 3) → c m = c 2) ∧ c (3 * (k + 1)) = c 2 ∧ c (2 * k) = c 3 ∧ c (2 * (k + 1)) = c 3 ∧ c 6 = c 3",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∀ (k n : ℕ), 3 ≤ k → n < 3 * k ^ 2 → ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∀ (k n : ℕ), Odd k → IsPrimePow k → n ≤ 3 * k ^ 2 → ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∀ (k : ℕ), Odd k → IsPrimePow k → ∃ (e : ℕ), ReciprocalRadoOddPrimePowerBounds.IsEStar k e ∧ ∀ n < 3 * k ^ 2 + e, ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∀ (k : ℕ), Odd k → 7 ≤ k → (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∀ (k : ℕ), Odd k → IsPrimePow k → 7 ≤ k → (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 + 1 ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∀ (k : ℕ), Odd k → IsPrimePow k → 7 ≤ k → (∃! e : ℕ, ReciprocalRadoOddPrimePowerBounds.IsEStar k e) ∧ (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (e n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsEStar k e → ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 + e ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k"
+    },
+    "statement_sha256": {
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "30f07b8453561395b49366a436ea94a2cefed313a0a854b42f80ef232af3c409",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "9eeee6c5f472179c98aa0aa6633e9c9b65f71e5b1d4d45fbfbf4b2e738539012",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "821b0b3bfa736a92bf4fb73a93516086a06c049d39eb8154fc3b1c87a93d2dc7",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "1267661f38c8832ca36399e42717a37beee61b0204e5c2fbc80076d76129f8e6",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "393991f5f1f967769316550477d38ba6b2eb095b5011447a877e470263441601",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "93db37385c31f460268588978a51af834adf816b40765b8a9c22af5e01243376",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "23835c69913a152b5cfb07581a12f48f4315c9c36a9dacc459be245d491ac37d",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "bee406bea760881bde1c8ef23c1b3af4168f8ccd73dd90dab41fa4e328059292",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "b83378b8a6db44f2969189879b0c12fc4a663fdca5d260d631eff227be311036",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "07a213bf8cc3a9cd1290adbe3939b6aab60bceb6d6a59cc6525666a5523cc39f"
+    },
+    "binders": {
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": 4,
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": 6,
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": 7,
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": 7,
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": 4,
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": 5,
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": 3,
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": 3,
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": 4,
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": 4
+    },
+    "nonvacuity": {
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (c : ℕ → Bool), True",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (n : ℕ) (_ : 3 * k ^ 2 + 3 * k ≤ n) (c : ℕ → Bool), True",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∃ (k : ℕ) (n : ℕ) (_ : 3 ≤ k) (_ : n < 3 * k ^ 2), True",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∃ (k : ℕ) (n : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : n ≤ 3 * k ^ 2), True",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k), True",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k), True",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True"
+    },
+    "witnesses": {
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous"
+      ]
+    },
+    "surface": [
+      "ReciprocalRadoOddPrimePowerBounds.Forces",
+      "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution",
+      "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+      "ReciprocalRadoOddPrimePowerBounds.IsEStar",
+      "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness",
+      "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+      "ReciprocalRadoOddPrimePowerBounds.IsF2"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k11_close",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsSolution 11 363 22 ![264, 264, 198, 198, 360, 360, 360, 360, 180, 180, 180]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_k7_e2",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 2 ![140, 140, 150, 150, 150, 150, 150]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k7",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsSolution 7 150 21 ![140, 140, 150, 150, 150, 150, 150]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (c : ℕ → Bool), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsF2"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k1_N2",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsF2 1 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous",
+        "statement": "∃ (k : ℕ) (n : ℕ) (_ : 3 ≤ k) (_ : n < 3 * k ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k3_e2",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsEStar 3 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k7_N147",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 7 147 fun (n : ℕ) => decide (3 ≤ n ∧ n ≤ 20 ∨ n = 147)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+        "statement": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (n : ℕ) (_ : 3 * k ^ 2 + 3 * k ≤ n) (c : ℕ → Bool), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.hasRedTailWitness_k7_e3",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 7 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous",
+        "statement": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.Forces"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k7_N147",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.Forces 7 147"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.Forces"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k2_N5",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.Forces 2 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.hasMono_k7_const",
+        "statement": "∀ (b : Bool), ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 7 150 fun (x : ℕ) => b"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k7_e4",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsEStar 7 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsF2"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isF2_k1",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsF2 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_le2",
+        "statement": "∀ e ≤ 2, ¬ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 3 e"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k2_N5",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 2 5 fun (n : ℕ) => decide (n = 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isRedTailWitness_k7_e3",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 3 ![140, 140, 150, 150, 150, 150, 150]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous",
+        "statement": "∃ (k : ℕ) (n : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : n ≤ 3 * k ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_hits_3k2",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 3 ![147, 147, 147, 147, 147, 147, 147]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.Forces"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.forces_k1_N1",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.Forces 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_e0",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 3 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isSolution_k11_planted",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsSolution 11 363 22 ![264, 264, 264, 198, 360, 360, 360, 360, 180, 180, 180]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsF2"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k2_N5",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsF2 2 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isEStar_k3_e3",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsEStar 3 3"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "a2920f44002a3b5b66e4c62c5b857cb2faefa32c4577bb0c54f97821aefcd80b"
+  },
+  "target": "ReciprocalRadoOddPrimePowerBounds",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "ReciprocalRadoOddPrimePowerBounds/Sanity.lean",
+  "source_doc": "/Users/tyler/repos/mathdisc/.wts/mcl-reciprocal-rado-odd-prime-power-bounds/findings/reciprocal-rado-odd-prime-power-bounds/evidence/theoretician/note-d2-tight.md",
+  "source_files": 8,
+  "sources_sha256": "8afe2dae8d6339aa530078b68522c3bde54bbe4568bbb309d971656fbe2aeff1",
+  "per_file_sha256": {
+    "ReciprocalRadoOddPrimePowerBounds.lean": "626aedb1a9f154e93bf00fbca546a9876751f31282bd869efbd2d919b772efa0",
+    "ReciprocalRadoOddPrimePowerBounds/Basic.lean": "f4c4d6c5710fb9db9e3ed6bb65d0328c310eac6493a7a98dbda4dd0900388a97",
+    "ReciprocalRadoOddPrimePowerBounds/Defs.lean": "b923fa3bf8a5910619043853d3119e66c9ae1c2b5d6574eaf617484540054aae",
+    "ReciprocalRadoOddPrimePowerBounds/LowerBounds.lean": "ab497ed3f69d647509fcc59543cbdfa7ee6a1364d8ead4a833587c978759dbd8",
+    "ReciprocalRadoOddPrimePowerBounds/OddUpper.lean": "625da3ce794516ac47d51e0a1c4166334ad6cae22646585e1125da97985735ca",
+    "ReciprocalRadoOddPrimePowerBounds/Sanity.lean": "2c9d02152e6ee82ff776b04967167d2f7df058b66e589d278bace044e620948a",
+    "ReciprocalRadoOddPrimePowerBounds/SplitSpec.lean": "5a5cacdebcc532abd49a4b971c47df6fc869d1f32f0643cd22ec40736914bbc2",
+    "ReciprocalRadoOddPrimePowerBounds/Verify.lean": "801571fea84fcebaaebb7127965a13e266f89fdf6d06775bdc6f05d16ae3332b"
+  },
+  "per_file_code_signatures": {
+    "ReciprocalRadoOddPrimePowerBounds.lean": {
+      "code_sha256": "f4c6417c20929d136ee8e1661a98c703f0a35270ed76619e3475c5ae67cb3700",
+      "code_lines": 3,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReciprocalRadoOddPrimePowerBounds/Basic.lean": {
+      "code_sha256": "e0e5d173528b4b03cd40ac089e2cf9fe4940689c9be20b8fda01f8ea1eb2a4aa",
+      "code_lines": 81,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReciprocalRadoOddPrimePowerBounds/Defs.lean": {
+      "code_sha256": "fdabbcbee7eae0f9c2351edae293a564b7f386ba6957932abc3c23651263e37f",
+      "code_lines": 57,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReciprocalRadoOddPrimePowerBounds/LowerBounds.lean": {
+      "code_sha256": "e3a2a800423df92204f56871105579f1ea87e8ff00eb25be412de55d2c13d333",
+      "code_lines": 496,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "mod_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "mod_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "mod_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          474,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReciprocalRadoOddPrimePowerBounds/OddUpper.lean": {
+      "code_sha256": "a10c490b2b698cf723e5f9f7de64c033c7f48b41c128d333ee41c5f5f2c27dbe",
+      "code_lines": 764,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "mod_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "mod_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "mod_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "mod_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          416,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          482,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          538,
+          false,
+          "mod_doc"
+        ],
+        [
+          538,
+          false,
+          "decl_doc"
+        ],
+        [
+          553,
+          false,
+          "mod_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "decl_doc"
+        ],
+        [
+          615,
+          false,
+          "mod_doc"
+        ],
+        [
+          615,
+          false,
+          "decl_doc"
+        ],
+        [
+          634,
+          false,
+          "decl_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          636,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReciprocalRadoOddPrimePowerBounds/Sanity.lean": {
+      "code_sha256": "d296d73c2a2a5dfcd3c12976e6aa4d9486eedf7860f92b782778b997c3a601b7",
+      "code_lines": 442,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "mod_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReciprocalRadoOddPrimePowerBounds/SplitSpec.lean": {
+      "code_sha256": "e60a778a5994d88a97a28a5c304802e3e0d33417d1b3291f2597ef8360e6582c",
+      "code_lines": 13,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReciprocalRadoOddPrimePowerBounds/Verify.lean": {
+      "code_sha256": "11297e22469707652943b298ae08fc29f02c2530cae532aee1a8a17d0f008ae6",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f0aaaba47cc53b0c809d24340ee7db3788f95e2cc44b13ed39a3eefd1763ebad",
+    "lakefile.toml": "091c1f199297e7bde177d98e66807a9849f711442a1dc47a6870bd631c547036"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k7",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k11_close",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isSolution_k11_planted",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.hasMono_k7_const",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k2_N5",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k2_N5",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.forces_k1_N1",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.isF2_k1",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k1_N2",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k2_N5",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.isRedTailWitness_k7_e3",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_k7_e2",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_hits_3k2",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.hasRedTailWitness_k7_e3",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_e0",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_le2",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.isEStar_k3_e3",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k7_e4",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k3_e2",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k7_N147",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k7_N147",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+      "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 10,
+    "positive_tests": 8,
+    "negative_tests": 13,
+    "errors": []
+  },
+  "blind_spec": null,
+  "axioms_out": "ReciprocalRadoOddPrimePowerBounds/axioms.out"
+}

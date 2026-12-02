@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A 3k^2 + 3k Upper Bound for Reciprocal Rado Numbers at Every Odd k >= 7"
+  description: "For every odd integer k >= 7, every 2-colouring of {1, ..., 3k^2 + 3k} contains a monochromatic solution of 1/y = 1/x_1 + ... + 1/x_k (allowing repeated x_i), establishing f_2(k) <= 3k^2 + 3k. On {1, ..., 3k^2}, every avoiding 2-colouring satisfies c(3) = c(4) != c(2) together with eight further forced colour equalities. Self-contained lower bounds f_2(k) >= 3k^2 (k >= 3), f_2(k) >= 3k^2 + 1, and f_2(k) >= 3k^2 + e*(k) at odd prime powers combine with the upper bound to give unconditional two-sided corridors 3k^2 + e*(k) <= f_2(k) <= 3k^2 + 3k for every odd prime power k >= 7. All 10 compared theorems are proved in pure-kernel Lean 4 + Mathlib (zero sorry, zero native_decide, standard axioms only). Companion paper and verification archive: https://mathdiscoveries.org/results/reciprocal-rado-odd-prime-power-bounds"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "11B75", "11D68"]
+
+sources:
+  - title: "A 3k^2 + 3k Upper Bound for Reciprocal Rado Numbers at Every Odd k >= 7"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/reciprocal-rado-odd-prime-power-bounds"
+    type: paper
+    location: "https://mathdiscoveries.org/results/reciprocal-rado-odd-prime-power-bounds"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 10 compared theorems proved in pure-kernel Lean 4 + Mathlib (0 sorry, 0 native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via ReciprocalRadoOddPrimePowerBounds/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ReciprocalRadoOddPrimePowerBounds"
+  theorems:
+    - name: "odd_upper"
+      informal: "**Theorem 1**: for every odd `k ≥ 7`, every 2-colouring of `[1, 3k² + 3k]` has a monochromatic solution of `1/y = 1/x_1 + … + 1/x_k`."
+    - name: "f2_upper"
+      informal: "**Theorem 1 (`f_2` monotonicity form)**: for every odd `k ≥ 7`, every board of size `n ≥ 3k² + 3k` is forced."
+    - name: "prop2_board"
+      informal: "**Proposition 2 (the board `[1, 3k²]`)**: for odd `k ≥ 7` and `N ≥ 3k²`, every 2-colouring of `[1, N]` without a monochromatic solution has `c 3 = c 4 ≠ c 2`."
+    - name: "remark26_forced_colours"
+      informal: "**Remark 2.6**: in the setting of Proposition 2 (`k ≥ 7` odd, `N ≥ 3k²`, no monochromatic solution), eight further colours are forced: `c(3k) = c(2k(k+1)) = c((k+1)²) = c((k+1)(k+3)/2) = c(3(k+1)) = c(2)` and `c(2k) = c(2(k+1)) = c(6) = c(3)`."
+    - name: "lower_general"
+      informal: "**General lower bound** (`f_2(k) ≥ 3k²` for `k ≥ 3`, Gaiser–Ramezanpour Thm 1.1(ii)): no board strictly below `3k²` is forced."
+    - name: "lower_odd_prime_power"
+      informal: "**Odd prime-power lower bound** (`f_2(k) ≥ 3k² + 1`, Gaiser–Ramezanpour Thm 3.1): for every odd prime power `k`, no board of size `≤ 3k²` is forced."
+    - name: "lower_red_tail"
+      informal: "**Red-tail lower bound** (`note-d1 (a)`, `f_2(k) ≥ 3k² + e*(k)`): for every odd prime power `k`, `e*(k)` exists and no board strictly below `3k² + e*(k)` is forced."
+    - name: "cor3_odd"
+      informal: "**Corollary 3 (part 1)**: for every odd `k ≥ 7`, `f_2(k)` exists uniquely and satisfies `3k² ≤ f_2(k) ≤ 3k² + 3k`."
+    - name: "cor3_odd_prime_power"
+      informal: "**Corollary 3 (part 2)**: for every odd prime power `k ≥ 7`, `f_2(k)` exists uniquely and satisfies `3k² + 1 ≤ f_2(k) ≤ 3k² + 3k`."
+    - name: "cor3_red_tail"
+      informal: "**Corollary 3 (part 3, unconditional)**: for every odd prime power `k ≥ 7`, both `e*(k)` and `f_2(k)` exist uniquely and satisfy `3k² + e*(k) ≤ f_2(k) ≤ 3k² + 3k`."

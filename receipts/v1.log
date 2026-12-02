@@ -1,0 +1,3 @@
+'ReciprocalRadoOddPrimePowerBounds.OddUpper.mainStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalRadoOddPrimePowerBounds.OddUpper.f2Statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+build=0 lean=0 footprints=2/2 off_list=0 sorry_or_none=0

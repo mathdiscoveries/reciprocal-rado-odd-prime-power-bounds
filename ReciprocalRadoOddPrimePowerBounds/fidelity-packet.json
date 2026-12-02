@@ -1,0 +1,127 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ReciprocalRadoOddPrimePowerBounds.Forces",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (k N : ℕ) => ∀ (c : ℕ → Bool), ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c"
+    },
+    {
+      "kind": "def",
+      "name": "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution",
+      "type": "ℕ → ℕ → (ℕ → Bool) → Prop",
+      "value": "fun (k N : ℕ) (c : ℕ → Bool) =>\n  ∃ (y : ℕ) (x : Fin k → ℕ), ReciprocalRadoOddPrimePowerBounds.IsSolution k N y x ∧ ∀ (i : Fin k), c (x i) = c y"
+    },
+    {
+      "kind": "def",
+      "name": "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (k e : ℕ) => ∃ (x : Fin k → ℕ), ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness k e x"
+    },
+    {
+      "kind": "def",
+      "name": "ReciprocalRadoOddPrimePowerBounds.IsEStar",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (k e : ℕ) =>\n  (1 ≤ e ∧\n      e < k ∧\n        ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness k e ∧\n          ∀ (e' : ℕ), 1 ≤ e' → e' < e → ¬ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness k e') ∨\n    e = k ∧ ∀ (e' : ℕ), 1 ≤ e' → e' < k → ¬ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness k e'"
+    },
+    {
+      "kind": "def",
+      "name": "ReciprocalRadoOddPrimePowerBounds.IsF2",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (k n : ℕ) => ReciprocalRadoOddPrimePowerBounds.Forces k n ∧ ∀ m < n, ¬ReciprocalRadoOddPrimePowerBounds.Forces k m"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+      "type": "(k : ℕ) → ℕ → (Fin k → ℕ) → Prop",
+      "value": "fun (k e : ℕ) (x : Fin k → ℕ) =>\n  1 ≤ k ∧\n    (∀ (i : Fin k), 3 * k + 1 ≤ x i ∧ x i ≤ 3 * k ^ 2 + e ∧ x i ≠ 3 * k ^ 2) ∧ 1 / (3 * ↑k) = ∑ i : Fin k, 1 / ↑(x i)",
+      "value_typed": "fun (k e : ℕ) (x : Fin k → ℕ) =>\n  1 ≤ k ∧\n    (∀ (i : Fin k), 3 * k + 1 ≤ x i ∧ x i ≤ 3 * k ^ 2 + e ∧ x i ≠ 3 * k ^ 2) ∧\n      1 / (3 * (↑k : ℚ)) = ∑ i : Fin k, 1 / (↑(x i) : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+      "type": "(k : ℕ) → ℕ → ℕ → (Fin k → ℕ) → Prop",
+      "value": "fun (k N y : ℕ) (x : Fin k → ℕ) =>\n  (1 ≤ y ∧ y ≤ N) ∧ (∀ (i : Fin k), 1 ≤ x i ∧ x i ≤ N) ∧ 1 / ↑y = ∑ i : Fin k, 1 / ↑(x i)",
+      "value_typed": "fun (k N y : ℕ) (x : Fin k → ℕ) =>\n  (1 ≤ y ∧ y ≤ N) ∧ (∀ (i : Fin k), 1 ≤ x i ∧ x i ≤ N) ∧ 1 / (↑y : ℚ) = ∑ i : Fin k, 1 / (↑(x i) : ℚ)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.cor3_odd",
+      "statement": "∀ (k : ℕ), Odd k → 7 ≤ k → (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
+      "statement_sha256": "bee406bea760881bde1c8ef23c1b3af4168f8ccd73dd90dab41fa4e328059292"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power",
+      "statement": "∀ (k : ℕ), Odd k → IsPrimePow k → 7 ≤ k → (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 + 1 ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
+      "statement_sha256": "b83378b8a6db44f2969189879b0c12fc4a663fdca5d260d631eff227be311036"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail",
+      "statement": "∀ (k : ℕ), Odd k → IsPrimePow k → 7 ≤ k → (∃! e : ℕ, ReciprocalRadoOddPrimePowerBounds.IsEStar k e) ∧ (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (e n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsEStar k e → ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 + e ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
+      "statement_sha256": "07a213bf8cc3a9cd1290adbe3939b6aab60bceb6d6a59cc6525666a5523cc39f"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.f2_upper",
+      "statement": "∀ (k : ℕ), Odd k → 7 ≤ k → ∀ (n : ℕ), 3 * k ^ 2 + 3 * k ≤ n → ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "statement_sha256": "9eeee6c5f472179c98aa0aa6633e9c9b65f71e5b1d4d45fbfbf4b2e738539012"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.lower_general",
+      "statement": "∀ (k n : ℕ), 3 ≤ k → n < 3 * k ^ 2 → ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "statement_sha256": "393991f5f1f967769316550477d38ba6b2eb095b5011447a877e470263441601"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power",
+      "statement": "∀ (k n : ℕ), Odd k → IsPrimePow k → n ≤ 3 * k ^ 2 → ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "statement_sha256": "93db37385c31f460268588978a51af834adf816b40765b8a9c22af5e01243376"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.lower_red_tail",
+      "statement": "∀ (k : ℕ), Odd k → IsPrimePow k → ∃ (e : ℕ), ReciprocalRadoOddPrimePowerBounds.IsEStar k e ∧ ∀ n < 3 * k ^ 2 + e, ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "statement_sha256": "23835c69913a152b5cfb07581a12f48f4315c9c36a9dacc459be245d491ac37d"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.odd_upper",
+      "statement": "∀ (k : ℕ), Odd k → 7 ≤ k → ReciprocalRadoOddPrimePowerBounds.Forces k (3 * k ^ 2 + 3 * k)",
+      "statement_sha256": "30f07b8453561395b49366a436ea94a2cefed313a0a854b42f80ef232af3c409"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.prop2_board",
+      "statement": "∀ (k N : ℕ), Odd k → 7 ≤ k → 3 * k ^ 2 ≤ N → ∀ (c : ℕ → Bool), ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c → c 3 = c 4 ∧ c 3 ≠ c 2",
+      "statement_sha256": "821b0b3bfa736a92bf4fb73a93516086a06c049d39eb8154fc3b1c87a93d2dc7"
+    },
+    {
+      "name": "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours",
+      "statement": "∀ (k N : ℕ), Odd k → 7 ≤ k → 3 * k ^ 2 ≤ N → ∀ (c : ℕ → Bool), ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c → c (3 * k) = c 2 ∧ c (2 * k * (k + 1)) = c 2 ∧ c ((k + 1) ^ 2) = c 2 ∧ (∀ (m : ℕ), 2 * m = (k + 1) * (k + 3) → c m = c 2) ∧ c (3 * (k + 1)) = c 2 ∧ c (2 * k) = c 3 ∧ c (2 * (k + 1)) = c 3 ∧ c 6 = c 3",
+      "statement_sha256": "1267661f38c8832ca36399e42717a37beee61b0204e5c2fbc80076d76129f8e6"
+    }
+  ]
+}
