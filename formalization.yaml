@@ -98,3 +98,5 @@ alignment:
       informal: "**Corollary 3 (part 2)**: for every odd prime power `k ≥ 7`, `f_2(k)` exists uniquely and satisfies `3k² + 1 ≤ f_2(k) ≤ 3k² + 3k`."
     - name: "cor3_red_tail"
       informal: "**Corollary 3 (part 3, unconditional)**: for every odd prime power `k ≥ 7`, both `e*(k)` and `f_2(k)` exist uniquely and satisfy `3k² + e*(k) ≤ f_2(k) ≤ 3k² + 3k`."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to C. Gaiser and cited authors in sources."
