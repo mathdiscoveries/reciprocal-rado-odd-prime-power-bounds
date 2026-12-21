@@ -43,6 +43,53 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). `Theorem 1.1` (`Theorem 1.1(ii)` `f_2(k) >= 3k^2`), `Theorem 1.2` (`f_2(3*2^m) = 3k^2` for `m >= 1`), `Conjecture 1.3`, `Theorem 3.1` (`f_2(p^m) >= 3k^2+1`), `Remark 3.2`."
+  - title: "On a coloring conjecture about unit fractions"
+    authors:
+      - "E. S. Croot III"
+    id: "https://arxiv.org/abs/math/0311421"
+    type: paper
+    location: "Ann. of Math. (2) 157 (2003), no. 2, 545–556 (arXiv:math/0311421v1)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background context on monochromatic distinct-denominator unit-fraction subsets summing to 1 (abstract, introduction, Main Theorem, and Corollary read; full proof body not read locally)."
+  - title: "Reciprocal Rado numbers (sharpness of the Gaiser--Ramezanpour bounds)"
+    authors:
+      - "Arevalo"
+    id: "https://github.com/farev/Matematica"
+    type: paper
+    location: "https://github.com/farev/Matematica"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (Arevalo (2026))."
+  - title: "Some nonlinear Rado numbers"
+    authors:
+      - "K. Myers"
+      - "J. Parrish"
+    id: "https://math.colgate.edu/~integers/s18b6/s18b6.pdf"
+    type: paper
+    location: "Integers 18B (2018), #A6"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background computational values `Computation 21` (`f_2(2) = 60`, `f_2(3) = 40`, `f_2(4) = 48`) and `Computation 22` (`f_3(2) = 3276`)."
+  - title: "On partition regular systems of equations"
+    authors:
+      - "H. Lefmann"
+    id: "https://doi.org/10.1016/0097-3165(91)90072-O"
+    type: paper
+    location: "J. Combin. Theory Ser. A 58 (1991), no. 1, 35–53"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source for independent partition regularity of reciprocal equations. Paywalled full text not read locally; consulted via Crossref DOI and zbMATH Open metadata (`Zbl 0746.05076`) and cross-checked against Brown–Rödl (1991) and Gaiser (2024)."
+  - title: "Monochromatic solutions to equations with unit fractions"
+    authors:
+      - "T. C. Brown"
+      - "V. Rödl"
+    id: "https://doi.org/10.1017/S0004972700029221"
+    type: paper
+    location: "Bull. Aust. Math. Soc. 43 (1991), no. 3, 387–392"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source establishing partition regularity finiteness (`Theorem 2.1A`) and the degree-6 upper bound `f_2(k) <= k^6 - (k^2 - k)^2` (`Theorem 2.5`)."
 
 related_formalizations: []
 
