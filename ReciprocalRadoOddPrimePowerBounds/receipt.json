@@ -1,7 +1,5 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
-  "pure_init_fast_path": false,
   "verify_file": "ReciprocalRadoOddPrimePowerBounds/Verify.lean",
   "declarations_verified": 12,
   "axioms_stdout_sha256": "f071f0bb4a8e31e482894e4b906ea062c054943b6e89ec67be2aaa4e3aac47fa",
@@ -53,11 +51,8 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "10 of 10 claims exact in Lean",
-    "auditors_count": 1,
     "errors": []
   },
-  "fidelity_evidence_sha256": "cff7ab3a9ef5a2924e76c54b909e82892702934fd806e857bf2242c5e2e9d334",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -87,8 +82,7 @@
     ],
     "custom_definition_count": 9,
     "spec_comparator_checked": 17,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -623,15 +617,12 @@
         "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isEStar_k3_e3",
         "statement": "ReciprocalRadoOddPrimePowerBounds.IsEStar 3 3"
       }
-    ],
-    "bridges": [],
-    "packet_sha256": "a2920f44002a3b5b66e4c62c5b857cb2faefa32c4577bb0c54f97821aefcd80b"
+    ]
   },
   "target": "ReciprocalRadoOddPrimePowerBounds",
   "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
   "sanity_file": "ReciprocalRadoOddPrimePowerBounds/Sanity.lean",
-  "source_doc": "/Users/tyler/repos/mathdisc/.wts/mcl-reciprocal-rado-odd-prime-power-bounds/findings/reciprocal-rado-odd-prime-power-bounds/evidence/theoretician/note-d2-tight.md",
+  "source_doc": "findings/reciprocal-rado-odd-prime-power-bounds/evidence/theoretician/note-d2-tight.md",
   "source_files": 8,
   "sources_sha256": "8afe2dae8d6339aa530078b68522c3bde54bbe4568bbb309d971656fbe2aeff1",
   "per_file_sha256": {
@@ -1318,10 +1309,8 @@
     "lakefile.toml": "091c1f199297e7bde177d98e66807a9849f711442a1dc47a6870bd631c547036"
   },
   "allow_native_decide": false,
-  "fidelity_mode": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
@@ -1365,6 +1354,5 @@
     "negative_tests": 13,
     "errors": []
   },
-  "blind_spec": null,
   "axioms_out": "ReciprocalRadoOddPrimePowerBounds/axioms.out"
 }

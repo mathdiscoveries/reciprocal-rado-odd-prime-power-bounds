@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
-  "kind": "ourotrix-fidelity",
+  "kind": "fidelity",
   "target": "ReciprocalRadoOddPrimePowerBounds",
   "spec_module": "Challenge",
   "source_doc": "note-d2-tight.md",
-  "model": "claude-opus-5-5",
-  "family": "anthropic",
   "sources_sha256": "8afe2dae8d6339aa530078b68522c3bde54bbe4568bbb309d971656fbe2aeff1",
-  "packet_sha256": "a2920f44002a3b5b66e4c62c5b857cb2faefa32c4577bb0c54f97821aefcd80b",
-  "first_reading_sha256": "12ffb6b6c44a0227bab78fe7084ebfd88e46dc80a6e7831d442e52576b2907b0",
-  "spec_author": {
-    "model": "gemini (via agy)",
-    "family": "google"
-  },
-  "auditors": [
-    {
-      "seat": "lean-auditor-blind",
-      "model": "claude-opus-5-5",
-      "family": "anthropic",
-      "verdict": "PASS",
-      "blocking_reds": 0,
-      "date": "2026-12-01"
-    }
-  ],
   "claims": [
     {
       "claim_id": "odd_upper",
@@ -32,8 +14,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous",
-      "notes": "Same k-range (Odd k, 7 ≤ k), same board [1, 3k² + 3k], same equation in ℚ with ordered k-tuples allowing repeats; Forces quantifies over c : ℕ → Bool but HasMonoSolution only reads [1, N], so it is every 2-colouring of the board. No extra hypothesis."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous"
     },
     {
       "claim_id": "f2_upper",
@@ -43,8 +24,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous",
-      "notes": "Forces k is upward closed (Forces.mono), so 'least forcing board ≤ 3k² + 3k' is exactly 'every n ≥ 3k² + 3k forces'; the Lean states that form, independent of IsF2 existence."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous"
     },
     {
       "claim_id": "prop2_board",
@@ -54,8 +34,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
-      "notes": "Hypotheses Odd k, 7 ≤ k, 3k² ≤ N, ¬HasMonoSolution k N c; conclusion c 3 = c 4 ∧ c 3 ≠ c 2, which is c(3) = c(4) ≠ c(2). Witness is a kernel proof that the k = 7 Theorem 3.1 colouring of [1, 147] has no monochromatic solution. Like the note's own statement, the hypothesis is empty at odd k with f_2(k) = 3k² (e.g. k = 15, 21 per note §4); this is a property of the mathematics, not of the encoding."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous"
     },
     {
       "claim_id": "remark26_forced_colours",
@@ -65,8 +44,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous",
-      "notes": "With two colours and c 2 ≠ c 3 (Prop. 2), X = c 3 and X′ = c 2; the eight conjuncts are exactly the five X′ and three X colours of the remark. (k+1)(k+3)/2 is encoded division-free as ∀ m, 2m = (k+1)(k+3) → c m = c 2, equivalent since (k+1)(k+3) is even for odd k (exactly one such m). Every label is ≤ 2k(k+1) ≤ 3k² ≤ N."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous"
     },
     {
       "claim_id": "lower_general",
@@ -76,8 +54,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous",
-      "notes": "¬Forces k n for every n < 3k² and every k ≥ 3 is exactly f_2(k) ≥ 3k² at every k ≥ 3, the cited statement. The note cites it; the library proves it in Lean (LowerBounds.lower_general_proof)."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous"
     },
     {
       "claim_id": "lower_odd_prime_power",
@@ -87,8 +64,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous",
-      "notes": "Odd k ∧ IsPrimePow k is exactly k = p^m with p an odd prime, m ≥ 1; ¬Forces k n for all n ≤ 3k² is f_2(k) ≥ 3k² + 1. Covers k = 3, 5 as the cited statement does."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous"
     },
     {
       "claim_id": "lower_red_tail",
@@ -98,8 +74,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous",
-      "notes": "IsEStar k · has exactly one solution for every k (IsEStar.unique, exists_unique_isEStar), so ∃ e, IsEStar k e ∧ ∀ n < 3k² + e, ¬Forces k n pins e = e*(k): no board below 3k² + e*(k) forces. IsEStar matches the note's §1 definition of e*(k) (least e in {1, …, k − 1} with a red-tail witness, else k)."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous"
     },
     {
       "claim_id": "cor3_odd",
@@ -109,8 +84,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous",
-      "notes": "∃! n, IsF2 k n makes f_2(k) well defined (the note presupposes this); both bounds are then stated for that value, non-strict, in ℕ with no subtraction."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous"
     },
     {
       "claim_id": "cor3_odd_prime_power",
@@ -120,8 +94,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
-      "notes": "Odd k ∧ IsPrimePow k ∧ 7 ≤ k is 'odd prime power k ≥ 7'; well-definedness plus both bounds, exactly as written."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous"
     },
     {
       "claim_id": "cor3_red_tail",
@@ -131,8 +104,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous",
-      "notes": "Conclusion matches exactly (the subtraction form follows additively over ℕ). The hypothesis 'Assuming note-d1 (a)' is dropped because it is itself the Challenge theorem lower_red_tail, so the Lean is the note's consequent with its stated hypothesis discharged inside the same spec: not weaker, same objects. Public text must call the Lean unconditional while the note's prose calls the display conditional."
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
     }
   ],
   "definitions_reviewed": [
