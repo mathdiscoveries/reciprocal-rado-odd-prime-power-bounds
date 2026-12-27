@@ -385,7 +385,7 @@ def main() -> None:
     em.check("chain_counts_exact", c1_steps_set == {4} and c2_steps_set == {6} and max(c3_steps_set) == 32)
     em.check("chain3_early_exact", c3_early_ks == [9, 11])
     em.emit("chain_count", 3, auxiliary=True)
-    em.emit("num_open_problems", 3)
+    em.emit("num_open_problems", 2)
     em.emit("chain1_steps", len(c1_seq))
     em.emit("chain2_steps", len(c2_seq))
     em.emit("chain3_steps", len(c3_seq))
