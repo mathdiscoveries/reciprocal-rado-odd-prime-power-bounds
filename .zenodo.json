@@ -6,7 +6,7 @@
     }
   ],
   "title": "A 3k^2 + 3k Upper Bound for Reciprocal Rado Numbers at Every Odd k >= 7",
-  "description": "Lean 4 + Mathlib formalization (reciprocal-rado-odd-prime-power-bounds; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/reciprocal-rado-odd-prime-power-bounds",
+  "description": "Lean 4 + Mathlib formalization (reciprocal-rado-odd-prime-power-bounds; zero sorry in Solution.lean and the proved library, zero native_decide, standard axioms only; Challenge.lean holds the 10 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/reciprocal-rado-odd-prime-power-bounds",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -27,6 +27,61 @@
       "identifier": "https://mathdiscoveries.org/results/reciprocal-rado-odd-prime-power-bounds",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2306.04029",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2607.04373",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S0004972700029221",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0097-3165(91)90072-O",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0311421",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://math.colgate.edu/~integers/s18b6/s18b6.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://lean.up.railway.app/papers/reciprocal-rado-v1.pdf",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/farev/Matematica",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/Cameron-Lyons/formal-math-lab",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/the-omega-institute/trureturing/issues/27606",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25565036",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

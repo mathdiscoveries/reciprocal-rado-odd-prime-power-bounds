@@ -1,0 +1,618 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "b17fb941ef7336251ae3d8d7baf94975afe70358152bba16164ee34ed5dec49e",
+      "source_lines": 32,
+      "reader_sha256": "e133dd0a96f1a10c9e1720e47d5be1e9d511b7440493eea8f5807543a1196d5f",
+      "reader_lines": 34,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "ReciprocalRadoOddPrimePowerBounds/Basic.lean",
+      "source_sha256": "ba7e88d71a1e1a8c38b12fbc7cd83c5f53997cb19edd2f692e23c5661f16ab77",
+      "source_lines": 131,
+      "reader_sha256": "ba7e88d71a1e1a8c38b12fbc7cd83c5f53997cb19edd2f692e23c5661f16ab77",
+      "reader_lines": 131,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f4c4d6c5710fb9db9e3ed6bb65d0328c310eac6493a7a98dbda4dd0900388a97",
+      "dossier_code_sha256": "e0e5d173528b4b03cd40ac089e2cf9fe4940689c9be20b8fda01f8ea1eb2a4aa",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ReciprocalRadoOddPrimePowerBounds/LowerBounds.lean",
+      "source_sha256": "bb5209785a6ea32b94080e964aa3adba76a6385774e50a374504c9dca4752fc3",
+      "source_lines": 567,
+      "reader_sha256": "bb5209785a6ea32b94080e964aa3adba76a6385774e50a374504c9dca4752fc3",
+      "reader_lines": 567,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a917b3e0437b8bcff34ea1550b983b21c7b2566b8d43f18465ea191579529279",
+      "dossier_code_sha256": "e3a2a800423df92204f56871105579f1ea87e8ff00eb25be412de55d2c13d333",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "mod_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "mod_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "mod_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          474,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "a917b3e0437b8bcff34ea1550b983b21c7b2566b8d43f18465ea191579529279",
+        "ab497ed3f69d647509fcc59543cbdfa7ee6a1364d8ead4a833587c978759dbd8"
+      ]
+    },
+    {
+      "path": "ReciprocalRadoOddPrimePowerBounds/OddUpper.lean",
+      "source_sha256": "b8b58aff9a83210103b6d9ecd2071b050fa1e09767b0d5cb725dcff551e9ac2b",
+      "source_lines": 974,
+      "reader_sha256": "b8b58aff9a83210103b6d9ecd2071b050fa1e09767b0d5cb725dcff551e9ac2b",
+      "reader_lines": 974,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "194d51ca2f6eaf0d68bbdca3c8bc69e70b7211b371b1957fc1c7a5eb63d7fe8a",
+      "dossier_code_sha256": "a10c490b2b698cf723e5f9f7de64c033c7f48b41c128d333ee41c5f5f2c27dbe",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "mod_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "mod_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "mod_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "mod_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          416,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          482,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          538,
+          false,
+          "mod_doc"
+        ],
+        [
+          538,
+          false,
+          "decl_doc"
+        ],
+        [
+          553,
+          false,
+          "mod_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "decl_doc"
+        ],
+        [
+          615,
+          false,
+          "mod_doc"
+        ],
+        [
+          615,
+          false,
+          "decl_doc"
+        ],
+        [
+          634,
+          false,
+          "decl_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          636,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "194d51ca2f6eaf0d68bbdca3c8bc69e70b7211b371b1957fc1c7a5eb63d7fe8a",
+        "625da3ce794516ac47d51e0a1c4166334ad6cae22646585e1125da97985735ca"
+      ]
+    },
+    {
+      "path": "ReciprocalRadoOddPrimePowerBounds/Sanity.lean",
+      "source_sha256": "d892fb47cc10c2f48190e7c6ead9f96bcb654ca6fc705e45d6b26fa9aed64a37",
+      "source_lines": 535,
+      "reader_sha256": "d892fb47cc10c2f48190e7c6ead9f96bcb654ca6fc705e45d6b26fa9aed64a37",
+      "reader_lines": 535,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "8fd09ce2ae13de42ff27a743d203b1828f4153fe817f83eeda00c02123ea758a",
+      "dossier_code_sha256": "d296d73c2a2a5dfcd3c12976e6aa4d9486eedf7860f92b782778b997c3a601b7",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "mod_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "8fd09ce2ae13de42ff27a743d203b1828f4153fe817f83eeda00c02123ea758a",
+        "2c9d02152e6ee82ff776b04967167d2f7df058b66e589d278bace044e620948a"
+      ]
+    },
+    {
+      "path": "ReciprocalRadoOddPrimePowerBounds/Verify.lean",
+      "source_sha256": "39401345d6b69cc1521c1b29bc55071a2125075c3797a2d1ba2b1ba8f70b4a23",
+      "source_lines": 121,
+      "reader_sha256": "39401345d6b69cc1521c1b29bc55071a2125075c3797a2d1ba2b1ba8f70b4a23",
+      "reader_lines": 121,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b5d3954842012cbfb5b0807328b04a11f569cc46e0055e8013aa634fdff57af4",
+      "dossier_code_sha256": "9c8d221935e2432fc7247e55fc3f2ca311c671e54881cdee3cd51af14abd53e8",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ReciprocalRadoOddPrimePowerBounds/fidelity.json",
+      "source_sha256": "3599fe029ff6f804882a147bd1129ffa805bffca01de003bc38e5afd6e902a5a",
+      "source_lines": 188,
+      "reader_sha256": "fe342adce7d483ae9498946e7b509cbf66c646695d21c2cc4142bffe72cbbab9",
+      "reader_lines": 160,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ReciprocalRadoOddPrimePowerBounds/receipt.json",
+      "source_sha256": "3c15c4aec839502b9762ffa8ea58ea05f9b903c31bebe6490ce65509ae35d310",
+      "source_lines": 1711,
+      "reader_sha256": "0ec6458e9dcca459b95d8271d5d41ca4ae6dd2c5dfaa1736a5636f5c839266b6",
+      "reader_lines": 1516,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "c5b5e810e838067f53c2507b7a3209a633a2e5459bb6746200618cae020287a5",
+      "source_lines": 194,
+      "reader_sha256": "541cc3b461a3b9cf91c88f537100aa80e67fe18f4f1374f2321973f0c1fd61d8",
+      "reader_lines": 191,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "f0aaaba47cc53b0c809d24340ee7db3788f95e2cc44b13ed39a3eefd1763ebad",
+      "source_lines": 117,
+      "reader_sha256": "54b19654af27504abe14458b24138ef18c68c2b3ed55aaa289aab3e0e68bbebc",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

@@ -10,8 +10,8 @@ public import ReciprocalRadoOddPrimePowerBounds
 /-!
 # Frozen statements: the one-split class bounds for `k` prime to 6
 
-Statement-first specification for pod `reciprocal-rado-odd-prime-power-bounds`
-(`theoretician/d2-split/unit/REPORT.md`, Theorems S1, S3 and S2 there).
+Unimported auxiliary specification recording candidate one-split class statements for
+`k` coprime to `6` (not proved in this package and not part of the companion Draft 3 paper).
 `Forces`, `HasMonoSolution` and `IsSolution` are those of `Challenge.lean`.
 
 * `SplitStatementOne`: for every `k ≡ 1 (mod 6)`, `k ≥ 7`, every 2-colouring of

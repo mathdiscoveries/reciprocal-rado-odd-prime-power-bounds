@@ -31,21 +31,21 @@ theorem odd_upper (k : ℕ) (hk : Odd k) (h7 : 7 ≤ k) :
     Forces k (3 * k ^ 2 + 3 * k) :=
   OddUpper.odd_upper k hk h7
 
-/-- **Theorem 1 (`f_2` monotonicity form)**: for every odd `k ≥ 7`, every board
+/-- **Corollary 2 (`f_2` monotonicity form)**: for every odd `k ≥ 7`, every board
 of size `n ≥ 3k² + 3k` is forced. -/
 theorem f2_upper (k : ℕ) (hk : Odd k) (h7 : 7 ≤ k) (n : ℕ)
     (hn : 3 * k ^ 2 + 3 * k ≤ n) :
     Forces k n :=
   (odd_upper k hk h7).mono hn
 
-/-- **Proposition 2 (the board `[1, 3k²]`)**: for odd `k ≥ 7` and `N ≥ 3k²`,
+/-- **Proposition 6 (parity rigidity on `[1, 3k²]`)**: for odd `k ≥ 7` and `N ≥ 3k²`,
 every 2-colouring of `[1, N]` without a monochromatic solution has `c 3 = c 4 ≠ c 2`. -/
 theorem prop2_board (k N : ℕ) (hk : Odd k) (h7 : 7 ≤ k) (hN : 3 * k ^ 2 ≤ N)
     (c : ℕ → Bool) (hc : ¬ HasMonoSolution k N c) :
     c 3 = c 4 ∧ c 3 ≠ c 2 :=
   OddUpper.prop2_board_odd k N hk h7 hN c hc
 
-/-- **Remark 2.6**: in the setting of Proposition 2 (`k ≥ 7` odd, `N ≥ 3k²`,
+/-- **Proposition 7 (forced colours up to `2k(k+1)`)**: in the setting of Proposition 6 (`k ≥ 7` odd, `N ≥ 3k²`,
 no monochromatic solution), eight further colours are forced. -/
 theorem remark26_forced_colours (k N : ℕ) (hk : Odd k) (h7 : 7 ≤ k)
     (hN : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (hc : ¬ HasMonoSolution k N c) :
@@ -59,20 +59,20 @@ theorem remark26_forced_colours (k N : ℕ) (hk : Odd k) (h7 : 7 ≤ k)
     c 6 = c 3 :=
   OddUpper.remark26_odd k N hk h7 hN c hc
 
-/-- **General lower bound** (`f_2(k) ≥ 3k²` for `k ≥ 3`, Gaiser–Ramezanpour Thm 1.1(ii)):
+/-- **Proposition 9 (general block lower bound)** (`f_2(k) ≥ 3k²` for `k ≥ 3`, Gaiser–Ramezanpour Thm 1.1(ii)):
 no board strictly below `3k²` is forced. -/
 theorem lower_general (k n : ℕ) (h3 : 3 ≤ k) (hn : n < 3 * k ^ 2) :
     ¬ Forces k n :=
   LowerBounds.lower_general_proof k n h3 hn
 
-/-- **Odd prime-power lower bound** (`f_2(k) ≥ 3k² + 1`, Gaiser–Ramezanpour Thm 3.1):
+/-- **Theorem 10 (odd prime-power lower bound)** (`f_2(k) ≥ 3k² + 1`, Gaiser–Ramezanpour Thm 3.1):
 for every odd prime power `k`, no board of size `≤ 3k²` is forced. -/
 theorem lower_odd_prime_power (k n : ℕ) (hk : Odd k) (hp : IsPrimePow k)
     (hn : n ≤ 3 * k ^ 2) :
     ¬ Forces k n :=
   LowerBounds.lower_odd_prime_power_proof k n hk hp hn
 
-/-- **Red-tail lower bound** (`note-d1 (a)`, `f_2(k) ≥ 3k² + e*(k)`):
+/-- **Theorem 12 (unconditional red-tail lower bound)** (`f_2(k) ≥ 3k² + e*(k)`):
 for every odd prime power `k`, `e*(k)` exists and no board strictly below `3k² + e*(k)` is forced. -/
 theorem lower_red_tail (k : ℕ) (hk : Odd k) (hp : IsPrimePow k) :
     ∃ e : ℕ, IsEStar k e ∧ ∀ n : ℕ, n < 3 * k ^ 2 + e → ¬ Forces k n :=
@@ -86,7 +86,7 @@ private theorem exists_unique_isF2_of_forces {k N : ℕ} (hF : Forces k N) :
   have hn : IsF2 k n := ⟨Nat.find_spec hex, fun m hm => Nat.find_min hex hm⟩
   exact ⟨n, hn, fun n' hn' => IsF2.unique hn' hn⟩
 
-/-- **Corollary 3 (part 1)**: for every odd `k ≥ 7`, `f_2(k)` exists uniquely and
+/-- **Corollary 3 (general odd corridor)**: for every odd `k ≥ 7`, `f_2(k)` exists uniquely and
 satisfies `3k² ≤ f_2(k) ≤ 3k² + 3k`. -/
 theorem cor3_odd (k : ℕ) (hk : Odd k) (h7 : 7 ≤ k) :
     (∃! n : ℕ, IsF2 k n) ∧
@@ -98,7 +98,7 @@ theorem cor3_odd (k : ℕ) (hk : Odd k) (h7 : 7 ≤ k) :
   · by_contra hgt
     exact hf.2 (3 * k ^ 2 + 3 * k) (by omega) hup
 
-/-- **Corollary 3 (part 2)**: for every odd prime power `k ≥ 7`, `f_2(k)` exists
+/-- **Corollary 4 (strict odd prime-power corridor)**: for every odd prime power `k ≥ 7`, `f_2(k)` exists
 uniquely and satisfies `3k² + 1 ≤ f_2(k) ≤ 3k² + 3k`. -/
 theorem cor3_odd_prime_power (k : ℕ) (hk : Odd k) (hp : IsPrimePow k) (h7 : 7 ≤ k) :
     (∃! n : ℕ, IsF2 k n) ∧
@@ -110,7 +110,7 @@ theorem cor3_odd_prime_power (k : ℕ) (hk : Odd k) (hp : IsPrimePow k) (h7 : 7 
   · by_contra hgt
     exact hf.2 (3 * k ^ 2 + 3 * k) (by omega) hup
 
-/-- **Corollary 3 (part 3, unconditional)**: for every odd prime power `k ≥ 7`,
+/-- **Corollary 5 (refined red-tail corridor)**: for every odd prime power `k ≥ 7`,
 both `e*(k)` and `f_2(k)` exist uniquely and satisfy `3k² + e*(k) ≤ f_2(k) ≤ 3k² + 3k`. -/
 theorem cor3_red_tail (k : ℕ) (hk : Odd k) (hp : IsPrimePow k) (h7 : 7 ≤ k) :
     (∃! e : ℕ, IsEStar k e) ∧

@@ -1,136 +1,160 @@
 {
   "schema_version": 2,
-  "kind": "fidelity",
   "target": "ReciprocalRadoOddPrimePowerBounds",
-  "spec_module": "Challenge",
-  "source_doc": "note-d2-tight.md",
-  "sources_sha256": "8afe2dae8d6339aa530078b68522c3bde54bbe4568bbb309d971656fbe2aeff1",
+  "discipline": "pure-math",
+  "sources_sha256": "c43d7d865b3f9e97649d83d7298dff11dc4ee6d00df5caf1c8847017711b48f1",
+  "scope": {
+    "axiom_reports": 98,
+    "compared_theorems": 10,
+    "supporting": 88,
+    "note": "ReciprocalRadoOddPrimePowerBounds/Verify.lean runs #print axioms on 98 declarations: the 10 library theorems that prove the statements compared in Challenge.lean and 88 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
+      "id": "odd_upper",
       "claim_id": "odd_upper",
       "informal_statement": "For every odd integer k ≥ 7, every 2-colouring of [1, 3k² + 3k] has a monochromatic solution of 1/y = 1/x_1 + … + 1/x_k (the x_i need not be distinct).",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.odd_upper",
       "lean_statement_sha256": "30f07b8453561395b49366a436ea94a2cefed313a0a854b42f80ef232af3c409",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous",
+      "justification": "For every odd k ≥ 7, OddUpper.odd_upper rules out avoidance at exactly 3k² + 3k by cases on the colours of 2, 3 and 4. Every board colouring extends to ℕ → Bool. IsSolution bounds all entries on the board and sums over Fin k, so repeated denominators contribute with their full multiplicity."
     },
     {
+      "id": "f2_upper",
       "claim_id": "f2_upper",
-      "informal_statement": "f_2(k) ≤ 3k² + 3k for every odd k ≥ 7.",
+      "informal_statement": "For every odd k ≥ 7 and every n ≥ 3k² + 3k, every 2-colouring of [1, n] has a monochromatic solution, hence f_2(k) ≤ 3k² + 3k for every odd k ≥ 7.",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.f2_upper",
       "lean_statement_sha256": "9eeee6c5f472179c98aa0aa6633e9c9b65f71e5b1d4d45fbfbf4b2e738539012",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous",
+      "justification": "Forces.mono retains the same tuple on every board of size n ≥ 3k² + 3k, including equality. For the numerical consequence, forcing at that endpoint gives a least forced size by Nat.find. Its minimality gives the upper bound, also proved explicitly in cor3_odd."
     },
     {
+      "id": "prop2_board",
       "claim_id": "prop2_board",
       "informal_statement": "Let k ≥ 7 be odd, N ≥ 3k², and c a 2-colouring of [1, N] with no monochromatic solution. Then c(3) = c(4) ≠ c(2).",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.prop2_board",
       "lean_statement_sha256": "821b0b3bfa736a92bf4fb73a93516086a06c049d39eb8154fc3b1c87a93d2dc7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+      "justification": "OddUpper.prop2_board_odd takes any avoiding colouring at N ≥ 3k² for odd k ≥ 7. It eliminates the equal-colour case and the two patterns in which just one of 3 and 4 agrees with 2. With c 3 = c 4, the returned c 3 ≠ c 2 gives exactly the stated inequality."
     },
     {
+      "id": "remark26_forced_colours",
       "claim_id": "remark26_forced_colours",
-      "informal_statement": "With N ≥ 3k² and no monochromatic solution, c(3) = c(4) = X and c(2) = X′. Steps 1 to 3 and 5 to 8 of Chain 3 use numbers ≤ 2k(k+1) and give c(3k) = c(2k(k+1)) = c((k+1)²) = c((k+1)(k+3)/2) = c(3(k+1)) = X′ and c(2k) = c(2(k+1)) = X. Steps 29 to 33 show c(6) = X′ is impossible, so c(6) = X.",
+      "informal_statement": "Let k ≥ 7 be odd, N ≥ 3k², and c a 2-colouring of [1, N] with no monochromatic solution. Then c(3k) = c(2k(k+1)) = c((k+1)²) = c((k+1)(k+3)/2) = c(3(k+1)) = c(2) and c(2k) = c(2(k+1)) = c(6) = c(3).",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours",
       "lean_statement_sha256": "1267661f38c8832ca36399e42717a37beee61b0204e5c2fbc80076d76129f8e6",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous",
+      "justification": "Under the same avoidance, parity and board hypotheses, OddUpper.remark26_odd gives all five equalities to c 2 and all three to c 3. For k = 2s + 7, m = (2s + 8)(s + 5) uniquely solves 2m = (k + 1)(k + 3). Thus the implication for m fixes precisely the half-product. All labels lie between 1 and 2k(k + 1) ≤ 3k²."
     },
     {
+      "id": "lower_general",
       "claim_id": "lower_general",
-      "informal_statement": "f_2(k) ≥ 3k² for k ≥ 3 is Gaiser and Ramezanpour, arXiv:2607.04373v1, Theorem 1.1(ii)",
+      "informal_statement": "For every integer k ≥ 3, no board [1, n] with n < 3k² is forced, hence f_2(k) ≥ 3k² for k ≥ 3 (Gaiser and Ramezanpour, arXiv:2607.04373v1, Theorem 1.1(ii)).",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.lower_general",
       "lean_statement_sha256": "393991f5f1f967769316550477d38ba6b2eb095b5011447a877e470263441601",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous",
+      "justification": "LowerBounds.lower_general_proof colours [3, 3k − 1] apart from its complement for every k ≥ 3, including even k. It proves ¬ Forces k n for every n < 3k². Any IsF2 k n includes Forces k n, so its n must be at least 3k². The citation credits the result and supplies no premise."
     },
     {
+      "id": "lower_odd_prime_power",
       "claim_id": "lower_odd_prime_power",
-      "informal_statement": "f_2(k) ≥ 3k² + 1 at every odd prime power k is the same source's Theorem 3.1",
+      "informal_statement": "For every odd prime power k, no board [1, n] with n ≤ 3k² is forced, hence f_2(k) ≥ 3k² + 1 at every odd prime power k (Gaiser and Ramezanpour, arXiv:2607.04373v1, Theorem 3.1).",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power",
       "lean_statement_sha256": "93db37385c31f460268588978a51af834adf816b40765b8a9c22af5e01243376",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous",
+      "justification": "Odd k and IsPrimePow k give k = p^m with p an odd prime and m ≥ 1. LowerBounds.lower_odd_prime_power_proof uses not_forces_red_tail_range at offset zero to exclude every n ≤ 3k², including the endpoint and allowing k = 3 and 5. The forcing clause of IsF2 then implies n ≥ 3k² + 1. Lean proves the cited bound directly."
     },
     {
+      "id": "lower_red_tail",
       "claim_id": "lower_red_tail",
-      "informal_statement": "f_2(k) ≥ 3k² + e*(k) at every odd prime power k ≥ 3 is statement (a) of the pod's note-d1",
+      "informal_statement": "For every odd prime power k, the red-tail threshold e*(k) exists and no board [1, n] with n < 3k² + e*(k) is forced, hence f_2(k) ≥ 3k² + e*(k) at every odd prime power k.",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.lower_red_tail",
       "lean_statement_sha256": "23835c69913a152b5cfb07581a12f48f4315c9c36a9dacc459be245d491ac37d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous",
+      "justification": "For every odd prime power, LowerBounds.lower_red_tail_proof chooses one e before quantifying over boards. IsEStar selects the least positive witness offset below k, or k on an empty search. The proof derives 1 ≤ e ≤ k and applies not_forces_red_tail_range at e − 1. Thus a least forced size must be at least 3k² + e, with the same e by IsEStar.unique."
     },
     {
+      "id": "cor3_odd",
       "claim_id": "cor3_odd",
-      "informal_statement": "For every odd k ≥ 7, 3k² ≤ f_2(k) ≤ 3k² + 3k",
+      "informal_statement": "For every odd k ≥ 7, f_2(k) exists uniquely and satisfies 3k² ≤ f_2(k) ≤ 3k² + 3k.",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.cor3_odd",
       "lean_statement_sha256": "bee406bea760881bde1c8ef23c1b3af4168f8ccd73dd90dab41fa4e328059292",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous",
+      "justification": "For odd k ≥ 7, forcing at 3k² + 3k gives existence by least choice and IsF2.unique gives uniqueness. For every IsF2 k n, lower_general rules out n < 3k² and minimality rules out n > 3k² + 3k. No prime-power assumption enters."
     },
     {
+      "id": "cor3_odd_prime_power",
       "claim_id": "cor3_odd_prime_power",
-      "informal_statement": "For every odd prime power k ≥ 7, 3k² + 1 ≤ f_2(k) ≤ 3k² + 3k.",
+      "informal_statement": "For every odd prime power k ≥ 7, f_2(k) exists uniquely and satisfies 3k² + 1 ≤ f_2(k) ≤ 3k² + 3k.",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power",
       "lean_statement_sha256": "b83378b8a6db44f2969189879b0c12fc4a663fdca5d260d631eff227be311036",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+      "justification": "For every odd prime power k ≥ 7, odd_upper gives a forced board and exists_unique_isF2_of_forces yields a unique least size. For every such size, lower_odd_prime_power excludes n ≤ 3k² and minimality gives n ≤ 3k² + 3k. This gives the inclusive lower endpoint 3k² + 1."
     },
     {
+      "id": "cor3_red_tail",
       "claim_id": "cor3_red_tail",
-      "informal_statement": "Assuming note-d1 (a), for every odd prime power k ≥ 7, 3k² + e*(k) ≤ f_2(k) ≤ 3k² + 3k, so e*(k) ≤ f_2(k) − 3k² ≤ 3k.",
+      "informal_statement": "For every odd prime power k ≥ 7, both e*(k) and f_2(k) exist uniquely and satisfy 3k² + e*(k) ≤ f_2(k) ≤ 3k² + 3k.",
+      "is_main": true,
       "lean_theorem": "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail",
       "lean_statement_sha256": "07a213bf8cc3a9cd1290adbe3939b6aab60bceb6d6a59cc6525666a5523cc39f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous",
+      "justification": "For odd prime powers k ≥ 7, Lean proves unique existence separately for IsEStar and IsF2. For any qualifying pair, IsEStar.unique identifies the offset with the one from lower_red_tail, so forcing implies 3k² + e ≤ n. Minimality and odd_upper give n ≤ 3k² + 3k."
     }
-  ],
-  "definitions_reviewed": [
-    "ReciprocalRadoOddPrimePowerBounds.Forces",
-    "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution",
-    "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness",
-    "ReciprocalRadoOddPrimePowerBounds.IsEStar",
-    "ReciprocalRadoOddPrimePowerBounds.IsF2",
-    "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
-    "ReciprocalRadoOddPrimePowerBounds.IsSolution"
   ],
   "footgun_signoffs": [
     {
-      "kind": "division_operator",
       "declaration": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
-      "justification": "Benign. HDiv.hDiv is ℚ field division after Nat.cast (value_typed: 1 / (3 * (↑k : ℚ)) and 1 / (↑(x i) : ℚ)), never truncating ℕ division. ℚ's 1/0 = 0 cannot fire: the conjunct 1 ≤ k makes 3·↑k ≠ 0, and 3k + 1 ≤ x i makes every ↑(x i) ≥ 4. The guard 1 ≤ k only removes the degenerate k = 0 case, outside the note's k ≥ 3."
+      "kind": "division_operator",
+      "justification": "The kernel resolves both reciprocals to division in ℚ. The conjunct 1 ≤ k makes 3k positive, and every x i is at least 3k + 1. Hence no satisfying tuple uses division by zero or truncated natural division."
     },
     {
-      "kind": "division_operator",
       "declaration": "ReciprocalRadoOddPrimePowerBounds.IsSolution",
-      "justification": "Benign. HDiv.hDiv is ℚ field division after Nat.cast (value_typed: 1 / (↑y : ℚ) and 1 / (↑(x i) : ℚ)), never truncating ℕ division. ℚ's 1/0 = 0 cannot fire: the conjuncts 1 ≤ y and 1 ≤ x i make every denominator positive, matching the note's 'tuple of positive integers'."
+      "kind": "division_operator",
+      "justification": "The numerator 1 has type ℚ and the natural denominators are cast to ℚ. The bounds 1 ≤ y and 1 ≤ x i exclude zero in every solution, so the equation uses ordinary exact rational reciprocals throughout."
     }
   ],
-  "out_of_scope": [
-    "ReciprocalRadoOddPrimePowerBounds.SplitStatementOne (SplitSpec.lean, statement-only sibling, not in Challenge.lean)",
-    "ReciprocalRadoOddPrimePowerBounds.SplitStatementFive (SplitSpec.lean, statement-only sibling, not in Challenge.lean)"
-  ],
-  "verdict": "PASS"
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

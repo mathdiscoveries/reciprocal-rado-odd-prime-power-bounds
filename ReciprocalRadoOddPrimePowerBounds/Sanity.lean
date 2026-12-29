@@ -11,9 +11,9 @@ public import ReciprocalRadoOddPrimePowerBounds
 # Sanity checks for the frozen definitions and theorems in `Challenge.lean`
 
 Kernel-checked affirmative and negative tests for every definition in `Challenge.lean`,
-plus kernel-bound non-vacuity witnesses for all 10 Challenge theorems (including a
-complete kernel proof of `¬ HasMonoSolution 7 147 c` witnessing non-vacuity of
-Proposition 2 and Remark 2.6). Zero `sorry`, zero `native_decide`.
+plus hypothesis-satisfiability witnesses for all 10 theorems in `Challenge.lean`.
+For Propositions 6 and 7, the witnesses use a colouring `c` with a kernel proof
+of `¬ HasMonoSolution 7 147 c`. Zero `sorry`, zero `native_decide`.
 
 Generated and checked by AI systems.
 -/
@@ -243,14 +243,14 @@ theorem not_isEStar_k3_e2 : ¬ IsEStar 3 2 := by
   · exact not_hasRedTailWitness_k3_le2 2 le_rfl hw
   · omega
 
-/-! ### Kernel witness `¬ HasMonoSolution 7 147 c` (for Prop 2 & Remark 2.6 non-vacuity) -/
+/-! ### An avoiding colouring for the hypotheses of Propositions 6 and 7 at k = 7 and N = 147 -/
 
 /-- At `k = 7`, the colouring `B = [3, 20] ∪ {147}`, `R = {1, 2} ∪ [21, 146]` has
 no monochromatic solution on `[1, 147]`. -/
 theorem not_hasMono_k7_N147 :
     ¬ HasMonoSolution 7 147 (fun n => decide ((3 ≤ n ∧ n ≤ 20) ∨ n = 147)) := by
   rintro ⟨y, x, ⟨⟨hy1, hyN⟩, hx, heq⟩, hc⟩
-  -- Every summand satisfies x i > y.
+  -- Every denominator x i strictly exceeds y.
   have hgt : ∀ i : Fin 7, y < x i := by
     intro i
     let j : Fin 7 := if i = 0 then 1 else 0
@@ -429,7 +429,8 @@ theorem not_hasMono_k7_N147 :
       rw [div_eq_div_iff hy_pos.ne' (by norm_num)] at heq
       have : y = 21 := by exact_mod_cast (by linarith : (y : ℚ) = 21)
       omega
-    -- Now 1 ≤ S.card < 7: clear denominators by 3 * 7 * L' where 7 ∤ L'.
+    -- Now 1 ≤ S.card < 7. Multiply by 3 * 7 * L' to clear denominators up to 20.
+    -- The terms with denominator 147 contribute S.card * L' / 7, with 7 ∤ L'.
     have hS_lt : S.card < 7 := by
       have hle : S.card ≤ 7 := by simpa using Finset.card_le_univ S
       omega
@@ -486,7 +487,7 @@ theorem not_hasMono_k7_N147 :
 theorem not_forces_k7_N147 : ¬ Forces 7 147 :=
   fun h => not_hasMono_k7_N147 (h _)
 
-/-! ### Kernel-bound non-vacuity witnesses for all 10 Spec theorems -/
+/-! ### Hypothesis-satisfiability witnesses for all 10 theorems in `Challenge.lean` -/
 
 theorem odd_upper_nonvacuous :
     ∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (c : ℕ → Bool), True :=

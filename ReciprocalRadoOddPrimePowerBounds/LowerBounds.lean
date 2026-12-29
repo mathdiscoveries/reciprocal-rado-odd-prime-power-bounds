@@ -10,14 +10,14 @@ public import ReciprocalRadoOddPrimePowerBounds.Defs
 /-!
 # Pure-kernel lower bounds for `ReciprocalRadoOddPrimePowerBounds`
 
-Elementary, self-contained pure-kernel proofs of all three Corollary 3 lower bounds
-with zero external citations:
+Elementary, self-contained pure-kernel proofs of all three Section 4 lower bounds
+(Proposition 9, Theorem 10, and Theorem 12) with zero external citations:
 * `lower_general_proof`: `¬ Forces k n` for `3 ≤ k` and `n < 3k²`
   (Gaiser–Ramezanpour, arXiv:2607.04373v1, Theorem 1.1(ii)).
 * `lower_odd_prime_power_proof`: `¬ Forces k n` for odd prime power `k` and `n ≤ 3k²`
   (Gaiser–Ramezanpour, Theorem 3.1).
 * `lower_red_tail_proof`: `∃ e, IsEStar k e ∧ ∀ n < 3k² + e, ¬ Forces k n` for every
-  odd prime power `k` (`note-d1 (a)`).
+  odd prime power `k` (Theorem 12).
 
 Generated and checked by AI systems.
 -/
@@ -86,7 +86,7 @@ private theorem odd_prime_ge_three {p m k : ℕ} (hp : Nat.Prime p) (hm : 0 < m)
 
 /-! ### Solution size lemmas -/
 
-/-- In any solution with `k ≥ 2`, every summand strictly exceeds `y`. -/
+/-- In any solution with `k ≥ 2`, every denominator `x i` strictly exceeds `y`. -/
 private theorem lt_x_of_isSolution {k N y : ℕ} {x : Fin k → ℕ}
     (hk : 2 ≤ k) (hs : IsSolution k N y x) (i : Fin k) : y < x i := by
   obtain ⟨⟨hy1, _⟩, hx, heq⟩ := hs
@@ -430,7 +430,7 @@ private theorem no_blue_solution_odd_prime_power {k N y : ℕ} {x : Fin k → �
   rw [hpm] at hpm_le_S
   omega
 
-/-! ### 3. General red-tail colouring lemma (`note-d1 (a)` and Gaiser–Ramezanpour Thm 3.1) -/
+/-! ### 3. General red-tail colouring lemma (Theorem 12 and Gaiser–Ramezanpour Thm 3.1) -/
 
 /-- For any odd prime power `k` and offset `E < k` with no red-tail witness at any
 `1 ≤ e' ≤ E`, the board `[1, 3k² + E]` is not forced. -/
@@ -540,7 +540,7 @@ theorem exists_unique_isEStar (k : ℕ) : ∃! e : ℕ, IsEStar k e := by
   · have hk : IsEStar k k := Or.inr ⟨rfl, fun e' h1 hlt hw => h ⟨e', h1, hlt, hw⟩⟩
     exact ⟨k, hk, fun e' he' => IsEStar.unique he' hk⟩
 
-/-- **Red-tail lower bound** (`note-d1 (a)`, `f_2(k) ≥ 3k² + e*(k)`):
+/-- **Theorem 12 (unconditional red-tail lower bound)** (`f_2(k) ≥ 3k² + e*(k)`):
 for every odd prime power `k`, `e*(k)` exists and no board `< 3k² + e*(k)` is forced. -/
 theorem lower_red_tail_proof (k : ℕ) (hk : Odd k) (hp : IsPrimePow k) :
     ∃ e : ℕ, IsEStar k e ∧ ∀ n : ℕ, n < 3 * k ^ 2 + e → ¬ Forces k n := by

@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "reciprocal_rado_odd_prime_power_bounds",
+  "name": "ReciprocalRadoOddPrimePowerBounds",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

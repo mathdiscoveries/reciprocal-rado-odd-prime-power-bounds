@@ -10,10 +10,10 @@ public import ReciprocalRadoOddPrimePowerBounds.Defs
 /-!
 # Theorem 1: f_2(k) ≤ 3k² + 3k for every odd k ≥ 7 (proof)
 
-Follows `theoretician/d2-tight/REPORT.md` §2. Odd `k ≥ 7` is written
-`k = 2s + 7` (so the REPORT's `t` with `k = 2t + 1` is `s + 3`); then every
-multiplicity and label of the REPORT is a polynomial in `s` with no
-subtraction: `k - 1 = 2s + 6`, `k - 2 = 2s + 5`, `k - 3 = 2s + 4`,
+Follows Section 3 of the companion Draft 3 paper. Write odd `k ≥ 7` as
+`k = 2s + 7` (so `t = s + 3` for `k = 2t + 1`). In D1–D36 this gives
+subtraction-free expressions for the multiplicities and labels, including
+`k - 1 = 2s + 6`, `k - 2 = 2s + 5`, `k - 3 = 2s + 4`,
 `k - 4 = 2s + 3`, `(k ± 1)/2 = s + 4, s + 3`, `(k ± 3)/2 = s + 5, s + 2`.
 The one label with a genuine division, `3(k+1)(k+3)/8`, is `3 * half45 s`
 with `half45 s = (s+4)(s+5)/2`.
@@ -401,7 +401,7 @@ theorem chain2 (hc : ¬ HasMonoSolution (2*s+7) N c) (hN : 6*(2*s+8) ≤ N)
   exact bool_close r29 t2 t5 h4
 
 set_option maxHeartbeats 2000000 in
-/-- **Chain 3** (`c 3 = c 4 = X`, `c 2 = X′`), on `[1, 3k(k+1)]`. The 33 steps
+/-- **Chain 3** (`c 3 = c 4 = X`, `c 2 = X′`), on `[1, 3k(k+1)]`. The 32 steps
 need about twice the default heartbeat budget (r1 ran out at step 20). -/
 theorem chain3 (hc : ¬ HasMonoSolution (2*s+7) N c)
     (hN : 3*(2*s+7)*(2*s+8) ≤ N)
@@ -519,7 +519,7 @@ theorem chain3 (hc : ¬ HasMonoSolution (2*s+7) N c)
   have u31 : c (6*(2*s+6)) = X := by
     simpa using
       bool_left (nae2 hc (by omega) ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩ ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩ ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩ (D26 s)) u28 u30
-  -- 33. D29 closes (step 32 is not needed)
+  -- 32. D29 closes
   exact bool_close (nae2 hc (by omega) ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩ ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩ ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩ (D29 s))
     u29 u31 h4
 
@@ -643,8 +643,9 @@ theorem lemmaB (hc : ¬ HasMonoSolution (2*s+7) N c) {q : ℕ} (hq : 0 < q)
       b1 b2
   exact ⟨b1, b2, b3, b4⟩
 
-/-- The dyadic ladder: `c(2q) = c(3q) = c(4q) = X` at every power of two
-`q = 2^j` with `12q(k-1) ≤ N`. -/
+/-- For `k = 2s + 7`, the dyadic ladder starts from an avoiding 2-colouring of
+`[1, N]` with `c(2) = c(3) = c(4) = X`. It gives `c(2q) = c(3q) = c(4q) = X`
+at every power of two `q = 2^j` with `12q(k-1) ≤ N`. -/
 theorem ladder (hc : ¬ HasMonoSolution (2*s+7) N c) {X : Bool}
     (h2 : c 2 = X) (h3 : c 3 = X) (h4 : c 4 = X) :
     ∀ j : ℕ, 12*2^j*(2*s+6) ≤ N →
@@ -732,8 +733,9 @@ section PartBC
 
 variable {s N : ℕ} {c : ℕ → Bool}
 
-/-- **Proposition C′** at a level `q`: if `c(2q) = c(3q) = c(4q) = X` with
-`k + 3 ≤ 6q` and `4q ≤ k + 1`, there is a monochromatic solution. -/
+/-- **Proposition C′** at a level `q` (for odd `k = 2s + 7` and `N ≥ 3k²`): if
+`c(2) = c(2q) = c(3q) = c(4q) = X` with `k + 3 ≤ 6q` and `4q ≤ k + 1`, there is a
+monochromatic solution on `[1, N]`. -/
 theorem close_at (hc : ¬ HasMonoSolution (2*s+7) N c)
     (hN : 3*(2*s+7)*(2*s+7) ≤ N) {q : ℕ} (hq6 : 2*s+10 ≤ 6*q)
     (hq4 : 4*q ≤ 2*s+8) {X : Bool} (h2 : c 2 = X) (hq2 : c (2*q) = X)
@@ -829,7 +831,7 @@ theorem mainStatement : MainStatement := odd_upper
 /-- The `f_2` form: `f_2(k) ≤ 3k² + 3k` for every odd `k ≥ 7`. -/
 theorem f2Statement : F2Statement := f2Statement_of_mainStatement mainStatement
 
-/-- **Proposition 2** on `[1, N]` for `N ≥ 3k²` and odd `k ≥ 7`. -/
+/-- **Proposition 6** on `[1, N]` for `N ≥ 3k²` and odd `k ≥ 7`. -/
 theorem prop2_board_odd (k N : ℕ) (hk : Odd k) (h7 : 7 ≤ k) (hN : 3 * k ^ 2 ≤ N)
     (c : ℕ → Bool) (hc : ¬ HasMonoSolution k N c) :
     c 3 = c 4 ∧ c 3 ≠ c 2 := by
@@ -848,7 +850,8 @@ theorem prop2_board_odd (k N : ℕ) (hk : Odd k) (h7 : 7 ≤ k) (hN : 3 * k ^ 2 
   · exact absurd (chain1 hc hS true h2 h3 h4) id
   · exact absurd (not_all_equal hc hB h2 h3 h4) id
 
-/-- **Remark 2.6**: the eight forced colours on `[1, N]` for `N ≥ 3k²` and odd `k ≥ 7`. -/
+/-- **Proposition 7** gives eight forced colour equalities for avoiding 2-colourings of
+`[1, N]` when `N ≥ 3k²` and `k ≥ 7` is odd. -/
 theorem remark26_odd (k N : ℕ) (hk : Odd k) (h7 : 7 ≤ k) (hN : 3 * k ^ 2 ≤ N)
     (c : ℕ → Bool) (hc : ¬ HasMonoSolution k N c) :
     c (3 * k) = c 2 ∧
@@ -903,7 +906,7 @@ theorem remark26_odd (k N : ℕ) (hk : Odd k) (h7 : 7 ≤ k) (hN : 3 * k ^ 2 ≤
       ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩
       ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩
       ⟨Nat.one_le_iff_ne_zero.mpr (by positivity), by nlinarith⟩ (D33 s)) h3 u5
-  -- Steps 29-33: c 6 = X (since c 6 = !X closes via D35, D25, D26, D29)
+  -- Steps 29-32: c 6 = X (since c 6 = !X closes via D35, D25, D26, D29)
   have h6 : c 6 = X := by
     cases h6c : c 6 with
     | false =>
