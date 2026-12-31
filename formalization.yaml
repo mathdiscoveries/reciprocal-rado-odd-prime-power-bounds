@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A 3k^2 + 3k Upper Bound for Reciprocal Rado Numbers at Every Odd k >= 7"
+  name: "Quadratic upper bound for two-color reciprocal Rado numbers"
   description: "For every odd integer k >= 7, every 2-colouring of {1, ..., 3k^2 + 3k} contains a monochromatic solution of 1/y = 1/x_1 + ... + 1/x_k (allowing repeated x_i), establishing f_2(k) <= 3k^2 + 3k. On {1, ..., 3k^2}, every avoiding 2-colouring satisfies c(3) = c(4) != c(2) together with eight further forced colour equalities. Self-contained lower bounds f_2(k) >= 3k^2 (k >= 3), f_2(k) >= 3k^2 + 1, and f_2(k) >= 3k^2 + e*(k) at odd prime powers combine with the upper bound to give unconditional two-sided corridors 3k^2 + e*(k) <= f_2(k) <= 3k^2 + 3k for every odd prime power k >= 7. All 10 compared theorems are proved in pure-kernel Lean 4 + Mathlib (zero sorry and zero native_decide in the proof modules; standard axioms only). Companion paper and verification archive: https://mathdiscoveries.org/results/reciprocal-rado-odd-prime-power-bounds"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05D10", "11B75", "11D68"]
 
 sources:
-  - title: "A 3k^2 + 3k Upper Bound for Reciprocal Rado Numbers at Every Odd k >= 7"
+  - title: "Quadratic upper bound for two-color reciprocal Rado numbers"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24736490"

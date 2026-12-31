@@ -1,4 +1,4 @@
-# A 3k^2 + 3k Upper Bound for Reciprocal Rado Numbers at Every Odd k >= 7
+# Quadratic upper bound for two-color reciprocal Rado numbers
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
