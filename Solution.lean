@@ -8,7 +8,9 @@ module
 public import ReciprocalRadoOddPrimePowerBounds
 
 /-!
-# Palomar Solution: A 3k^2 + 3k Upper Bound for Reciprocal Rado Numbers at Every Odd k >= 7
+# Palomar Solution: Quadratic upper bound for two-color reciprocal Rado numbers
+
+The upper bound is `f_2(k) ≤ 3k² + 3k` for every odd `k ≥ 7`.
 
 Re-exports the proved theorems of `ReciprocalRadoOddPrimePowerBounds` matching `Challenge.lean`
 (`comparator.json`). Zero `sorry`, zero `native_decide`, standard axioms only.

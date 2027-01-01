@@ -108,7 +108,7 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background unrefereed Lean 4 repository proving `f_2(k) = 3k^2` for all even `k >= 4` and `f_2(33) = 3 * 33^2`."
-  - title: "Red-tail lower-bound problem for odd prime-power reciprocal Rado numbers"
+  - title: "Open problem (preregistration): prove Gaiser–Ramezanpour Problem 5.2 (arXiv:2607.04373): f₂(p^m) ≥ 3p^(2m)+3 for every odd prime p and m≥1"
     authors:
       - "ElonSG"
     id: "https://github.com/the-omega-institute/trureturing/issues/27606"
@@ -122,7 +122,7 @@ sources:
       - "RO-BURa"
     id: "https://doi.org/10.5281/zenodo.25565036"
     type: other
-    location: "Zenodo preprint (version 1, 2026-12-22), doi:10.5281/zenodo.25565036; https://github.com/RO-BURa/reciprocal-rado-3k2 (commit `c4263e3`)"
+    location: "Zenodo software release with written proofs (version 1, 2026-12-22), doi:10.5281/zenodo.25565036; https://github.com/RO-BURa/reciprocal-rado-3k2 (commit `c4263e3`)"
     relationship: background
     author_endorsement: not-contacted
     note: "Later work, background, not formalized in Lean here. States `f_2(k) = 3k^2` for every odd `k >= 4` that is not a prime power, `3k^2 <= f_2(k) <= 3k^2 + 3k` for odd `k >= 5`, and stronger lower bounds at odd prime powers. Unrefereed; statements read, proofs not checked, Lean code not rebuilt."
@@ -133,10 +133,10 @@ related_formalizations:
     note: "Independent unrefereed Lean 4 formalization by C. Lyons proving f_2(k) = 3k^2 for all even k >= 4 and f_2(33) = 3 * 33^2 (distinct from the odd-k upper bound f_2(k) <= 3k^2 + 3k and odd prime-power red-tail lower bounds proved here)."
   - id: "https://github.com/the-omega-institute/trureturing/issues/27606"
     relationship: other
-    note: "ElonSG’s unrefereed written outline contains no Lean formalization. `not_forces_red_tail_range` and `lower_red_tail` adapt its red-tail construction for odd prime powers."
+    note: "Issue #27606 supplies Lean definitions and a formal statement of the claim. Its red-tail proof is an unrefereed written outline without a Lean proof. `not_forces_red_tail_range` and `lower_red_tail` adapt its red-tail construction for odd prime powers."
   - id: "https://github.com/RO-BURa/reciprocal-rado-3k2"
     relationship: other
-    note: "Later unrefereed Lean 4 formalization by RO-BURa (Zenodo preprint of 22 December 2026, https://doi.org/10.5281/zenodo.25565036, after the first edition of the companion paper). States f_2(k) = 3k^2 for every odd k >= 4 that is not a prime power, the same upper bound 3k^2 + 3k for odd k >= 5, and stronger lower bounds at odd prime powers. It does not name this package. Statements read; not rebuilt or checked here."
+    note: "Later unrefereed Lean 4 formalization by RO-BURa (Zenodo software release with written proofs, 22 December 2026, https://doi.org/10.5281/zenodo.25565036, after the first edition of the companion paper). States f_2(k) = 3k^2 for every odd k >= 4 that is not a prime power, the same upper bound 3k^2 + 3k for odd k >= 5, and stronger lower bounds at odd prime powers. It does not name this package. Statements read; not rebuilt or checked here."
 
 status:
   scope: "All 10 compared theorems proved in pure-kernel Lean 4 + Mathlib (0 sorry, 0 native_decide, standard axioms only)."

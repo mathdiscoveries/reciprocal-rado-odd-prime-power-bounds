@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "ReciprocalRadoOddPrimePowerBounds/Verify.lean",
-  "declarations_verified": 98,
-  "axioms_stdout_sha256": "848f259d428dcb940b994daaa23affed4e1413ce65e19e6812cdcfa288767de4",
+  "print_axioms_statements": 98,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -52,715 +51,6 @@
       "unformalized": 0
     },
     "errors": []
-  },
-  "kernel_audit": {
-    "ok": true,
-    "theorem_types": {
-      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       ReciprocalRadoOddPrimePowerBounds.Forces k         (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))",
-      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       ∀ (n : Nat),         instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k)) n →           ReciprocalRadoOddPrimePowerBounds.Forces k n",
-      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) → And (Eq (c 3) (c 4)) (Ne (c 3) (c 2))",
-      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →             And (Eq (c (instHMul.hMul 3 k)) (c 2))               (And (Eq (c (instHMul.hMul (instHMul.hMul 2 k) (instHAdd.hAdd k 1))) (c 2))                 (And (Eq (c (instHPow.hPow (instHAdd.hAdd k 1) 2)) (c 2))                   (And                     (∀ (m : Nat),                       Eq (instHMul.hMul 2 m) (instHMul.hMul (instHAdd.hAdd k 1) (instHAdd.hAdd k 3)) → Eq (c m) (c 2))                     (And (Eq (c (instHMul.hMul 3 (instHAdd.hAdd k 1))) (c 2))                       (And (Eq (c (instHMul.hMul 2 k)) (c 3))                         (And (Eq (c (instHMul.hMul 2 (instHAdd.hAdd k 1))) (c 3)) (Eq (c 6) (c 3))))))))",
-      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∀ (k n : Nat),   instLENat.le 3 k →     instLTNat.lt n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
-      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∀ (k n : Nat),   Odd k →     IsPrimePow k →       instLENat.le n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
-      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∀ (k : Nat),   Odd k →     IsPrimePow k →       Exists fun e =>         And (ReciprocalRadoOddPrimePowerBounds.IsEStar k e)           (∀ (n : Nat),             instLTNat.lt n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) e) →               Not (ReciprocalRadoOddPrimePowerBounds.Forces k n))",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)         (∀ (n : Nat),           ReciprocalRadoOddPrimePowerBounds.IsF2 k n →             And (instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) n)               (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))))",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∀ (k : Nat),   Odd k →     IsPrimePow k →       instLENat.le 7 k →         And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)           (∀ (n : Nat),             ReciprocalRadoOddPrimePowerBounds.IsF2 k n →               And (instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) 1) n)                 (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))))",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∀ (k : Nat),   Odd k →     IsPrimePow k →       instLENat.le 7 k →         And (ExistsUnique fun e => ReciprocalRadoOddPrimePowerBounds.IsEStar k e)           (And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)             (∀ (e n : Nat),               ReciprocalRadoOddPrimePowerBounds.IsEStar k e →                 ReciprocalRadoOddPrimePowerBounds.IsF2 k n →                   And (instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) e) n)                     (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k)))))",
-      "ReciprocalRadoOddPrimePowerBounds.f2Statement_of_mainStatement": "ReciprocalRadoOddPrimePowerBounds.MainStatement → ReciprocalRadoOddPrimePowerBounds.F2Statement",
-      "ReciprocalRadoOddPrimePowerBounds.Forces.mono": "∀ {k N M : Nat},   ReciprocalRadoOddPrimePowerBounds.Forces k N → instLENat.le N M → ReciprocalRadoOddPrimePowerBounds.Forces k M",
-      "ReciprocalRadoOddPrimePowerBounds.IsEStar.unique": "∀ {k e₁ e₂ : Nat},   ReciprocalRadoOddPrimePowerBounds.IsEStar k e₁ → ReciprocalRadoOddPrimePowerBounds.IsEStar k e₂ → Eq e₁ e₂",
-      "ReciprocalRadoOddPrimePowerBounds.IsF2.unique": "∀ {k n₁ n₂ : Nat}, ReciprocalRadoOddPrimePowerBounds.IsF2 k n₁ → ReciprocalRadoOddPrimePowerBounds.IsF2 k n₂ → Eq n₁ n₂",
-      "ReciprocalRadoOddPrimePowerBounds.IsSolution.mono": "∀ {k N M y : Nat} {x : Fin k → Nat},   ReciprocalRadoOddPrimePowerBounds.IsSolution k N y x →     instLENat.le N M → ReciprocalRadoOddPrimePowerBounds.IsSolution k M y x",
-      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.exists_unique_isEStar": "∀ (k : Nat), ExistsUnique fun e => ReciprocalRadoOddPrimePowerBounds.IsEStar k e",
-      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.lower_general_proof": "∀ (k n : Nat),   instLENat.le 3 k →     instLTNat.lt n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
-      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.lower_odd_prime_power_proof": "∀ (k n : Nat),   Odd k →     IsPrimePow k →       instLENat.le n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
-      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.lower_red_tail_proof": "∀ (k : Nat),   Odd k →     IsPrimePow k →       Exists fun e =>         And (ReciprocalRadoOddPrimePowerBounds.IsEStar k e)           (∀ (n : Nat),             instLTNat.lt n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) e) →               Not (ReciprocalRadoOddPrimePowerBounds.Forces k n))",
-      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.not_forces_red_tail_range": "∀ {k E n : Nat},   Odd k →     IsPrimePow k →       instLTNat.lt E k →         (∀ (e' : Nat),             instLENat.le 1 e' → instLENat.le e' E → Not (ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness k e')) →           instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) E) →             Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.B1": "∀ (s q : Nat),   instLTNat.lt 0 q →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 2 q) 1 (instHMul.hMul 3 q)       (instHAdd.hAdd (instHMul.hMul 2 s) 6) (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.B2": "∀ (s q : Nat),   instLTNat.lt 0 q →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 q) 1 (instHMul.hMul 4 q)       (instHAdd.hAdd (instHMul.hMul 2 s) 6) (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.B3": "∀ (s q : Nat),   instLTNat.lt 0 q →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 6 q) 2       (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd (instHMul.hMul 2 s) 5)       (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.B4": "∀ (s q : Nat),   instLTNat.lt 0 q →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 8 q) (instHAdd.hAdd s 2)       (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd s 5)       (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.Cprime": "∀ (s q : Nat),   instLTNat.lt 0 q →     ∀ {b d e : Nat},       Eq (instHAdd.hAdd b (instHAdd.hAdd s 5)) (instHMul.hMul 3 q) →         Eq (instHAdd.hAdd d (instHMul.hMul 6 q)) (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) →           Eq (instHAdd.hAdd e (instHAdd.hAdd s 4)) (instHMul.hMul 3 q) →             ReciprocalRadoOddPrimePowerBounds.OddUpper.Id4 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) 2               (instHMul.hMul (instHMul.hMul 8 q) (instHAdd.hAdd (instHMul.hMul 2 s) 7)) b               (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 7)) d               (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) e               (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D1": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 7) 3     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 4) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D2": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7))     (instHAdd.hAdd s 3) (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd s 3))     (instHAdd.hAdd s 4)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D3": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) 2     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 5)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D4": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 (instHAdd.hAdd s 4)) (instHAdd.hAdd s 2)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd s 5) (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 7) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D5": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 6 (instHAdd.hAdd s 2)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 5)) (instHAdd.hAdd s 5)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 5)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D6": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) 2     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))     (instHAdd.hAdd (instHMul.hMul 2 s) 5)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 5)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D7": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 8) 1     (instHMul.hMul 3 (instHAdd.hAdd s 4)) (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D8": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 5)) 1     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D9": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 10) 1     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D10": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 10)) 1     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd (instHMul.hMul 2 s) 10))     (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D11": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 10))     (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D12": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D13": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 3)     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd s 4)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D14": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 7) 1     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd s 3))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D15": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd s 5) 1 (instHAdd.hAdd (instHMul.hMul 2 s) 8)     (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D16": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 (instHAdd.hAdd (instHMul.hMul 2 s) 10)     (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 7) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D17": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 3)     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd s 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D18": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 8) 3     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd s 4)) (instHAdd.hAdd s 4)) (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D19": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd s 4) 2     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 5)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D20": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd s 4) 3     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 4) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D21": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 3 (instHAdd.hAdd s 3) (instHMul.hMul 3 (instHAdd.hAdd s 4))     (instHAdd.hAdd s 4) (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd s 4)) (instHAdd.hAdd s 4))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D22": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 2)     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd s 5)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd s 5))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D23": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd s 5) 3     (instHMul.hMul 3 (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s)) (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd s 5))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D24": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 3 (instHAdd.hAdd s 2) (instHMul.hMul 3 (instHAdd.hAdd s 4))     (instHAdd.hAdd s 5) (instHMul.hMul 3 (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D25": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 3)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd s 4)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D26": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 6 (instHAdd.hAdd s 3)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd s 4)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D27": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 2 1 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D28": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul 4 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) 3 (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D29": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 2)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd s 5)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D30": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 2 1 4 (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul 4 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D31": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 3 4 (instHMul.hMul 4 (instHAdd.hAdd (instHMul.hMul 2 s) 6))     (instHAdd.hAdd (instHMul.hMul 2 s) 3) (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D32": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 2 (instHAdd.hAdd s 2)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd s 5) (instHMul.hMul 3 (instHAdd.hAdd s 4))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D33": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 3 2 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D34": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D35": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 2 1 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D36": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N1": "∀ (s r u : Nat),   instLTNat.lt 0 r →     Eq s (instHMul.hMul 3 u) →       ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 9 r) (instHAdd.hAdd (instHMul.hMul 2 u) 1)         (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd (instHMul.hMul 4 u) 6)         (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N2a": "∀ (s r : Nat),   instLTNat.lt 0 r →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 2 r) 2 (instHMul.hMul 6 r)       (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 5))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N2b": "∀ (s r : Nat),   instLTNat.lt 0 r →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 r) 2 (instHMul.hMul 8 r)       (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 5))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N2c": "∀ (s r u : Nat),   instLTNat.lt 0 r →     Eq s (instHAdd.hAdd (instHMul.hMul 3 u) 2) →       ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 9 r) (instHAdd.hAdd (instHMul.hMul 2 u) 1)         (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 5)) (instHAdd.hAdd (instHMul.hMul 4 u) 10)         (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 5))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N3": "∀ (s r u : Nat),   instLTNat.lt 0 r →     Eq s (instHAdd.hAdd (instHMul.hMul 3 u) 1) →       ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 9 r) (instHAdd.hAdd (instHMul.hMul 2 u) 3)         (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 4 u) 6)         (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 7))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_close": "∀ {a b y x : Bool}, Not (And (Eq a y) (Eq b y)) → Eq a x → Eq b x → Eq y x → False",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_left": "∀ {a b y x : Bool}, Not (And (Eq a y) (Eq b y)) → Eq y x → Eq b x → Eq a x.not",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_ne": "∀ {a y x : Bool}, Ne a y → Eq y x → Eq a x.not",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_ne'": "∀ {a y x : Bool}, Ne a y → Eq a x → Eq y x.not",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_right": "∀ {a b y x : Bool}, Not (And (Eq a y) (Eq b y)) → Eq y x → Eq a x → Eq b x.not",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_tgt": "∀ {a b y x : Bool}, Not (And (Eq a y) (Eq b y)) → Eq a x → Eq b x → Eq y x.not",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.cast_half45": "∀ (s : Nat),   Eq (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s).cast     (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd s.cast 4) (instHAdd.hAdd s.cast 5)) 2)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.chain1": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) N →       ∀ (X : Bool), Eq (c 2) X → Eq (c 3) X → Eq (c 4) X.not → False",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.chain2": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) N →       ∀ (X : Bool), Eq (c 2) X → Eq (c 3) X.not → Eq (c 4) X → False",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.chain3": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le         (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))         N →       ∀ (X : Bool), Eq (c 2) X.not → Eq (c 3) X → Eq (c 4) X → False",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.close_at": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le         (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 7))         N →       ∀ {q : Nat},         instLENat.le (instHAdd.hAdd (instHMul.hMul 2 s) 10) (instHMul.hMul 6 q) →           instLENat.le (instHMul.hMul 4 q) (instHAdd.hAdd (instHMul.hMul 2 s) 8) →             ∀ {X : Bool},               Eq (c 2) X →                 Eq (c (instHMul.hMul 2 q)) X → Eq (c (instHMul.hMul 3 q)) X → Eq (c (instHMul.hMul 4 q)) X → False",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.e0": "∀ {k N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →     ∀ {a d : Nat}, instLENat.le 1 k → instLENat.le 1 a → Eq d (instHMul.hMul a k) → instLENat.le d N → Ne (c d) (c a)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.exists_level": "∀ (n : Nat),   instLENat.le 8 n →     Exists fun q =>       Exists fun j =>         And (Or (Eq q (instHPow.hPow 2 j)) (Eq q (instHMul.hMul 3 (instHPow.hPow 2 j))))           (And (instLENat.le (instHMul.hMul 4 q) n) (instLTNat.lt n (instHMul.hMul 6 q)))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.f2Statement": "ReciprocalRadoOddPrimePowerBounds.F2Statement",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.hasMono_of_list": "∀ {k N y : Nat} {c : Nat → Bool} (L : List Nat),   Eq L.length k →     And (instLENat.le 1 y) (instLENat.le y N) →       (∀ (d : Nat), List.instMembership.mem L d → And (instLENat.le 1 d) (instLENat.le d N)) →         Eq (instHDiv.hDiv 1 y.cast) (List.map (fun d => instHDiv.hDiv 1 d.cast) L).sum →           (∀ (d : Nat), List.instMembership.mem L d → Eq (c d) (c y)) →             ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.hasMono_of_pairs": "∀ {k N y : Nat} {c : Nat → Bool} (l : List (Prod Nat Nat)),   Eq (List.map Prod.fst l).sum k →     And (instLENat.le 1 y) (instLENat.le y N) →       (∀ (p : Prod Nat Nat), List.instMembership.mem l p → And (instLENat.le 1 p.snd) (instLENat.le p.snd N)) →         Eq (instHDiv.hDiv 1 y.cast) (List.map (fun p => instHDiv.hDiv p.fst.cast p.snd.cast) l).sum →           (∀ (p : Prod Nat Nat), List.instMembership.mem l p → Eq (c p.snd) (c y)) →             ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.id2_of_nat": "∀ {y m₁ d₁ m₂ d₂ : Nat},   instLTNat.lt 0 y →     instLTNat.lt 0 d₁ →       instLTNat.lt 0 d₂ →         Eq (instHMul.hMul d₁ d₂) (instHMul.hMul y (instHAdd.hAdd (instHMul.hMul m₁ d₂) (instHMul.hMul m₂ d₁))) →           ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 y m₁ d₁ m₂ d₂",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.ladder": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     ∀ {X : Bool},       Eq (c 2) X →         Eq (c 3) X →           Eq (c 4) X →             ∀ (j : Nat),               instLENat.le (instHMul.hMul (instHMul.hMul 12 (instHPow.hPow 2 j)) (instHAdd.hAdd (instHMul.hMul 2 s) 6))                   N →                 And (Eq (c (instHMul.hMul 2 (instHPow.hPow 2 j))) X)                   (And (Eq (c (instHMul.hMul 3 (instHPow.hPow 2 j))) X)                     (Eq (c (instHMul.hMul 4 (instHPow.hPow 2 j))) X))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.lemmaB": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     ∀ {q : Nat},       instLTNat.lt 0 q →         instLENat.le (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) N →           ∀ {X : Bool},             Eq (c (instHMul.hMul 2 q)) X →               Eq (c (instHMul.hMul 3 q)) X →                 Eq (c (instHMul.hMul 4 q)) X →                   And (Eq (c (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))) X.not)                     (And (Eq (c (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))) X.not)                       (And (Eq (c (instHMul.hMul 6 q)) X) (Eq (c (instHMul.hMul 8 q)) X)))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.lemmaN": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     ∀ {r : Nat},       instLTNat.lt 0 r →         instLENat.le (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 7)) N →           ∀ {X : Bool},             Eq (c (instHMul.hMul 2 r)) X →               Eq (c (instHMul.hMul 3 r)) X →                 Eq (c (instHMul.hMul 6 r)) X →                   Eq (c (instHMul.hMul 8 r)) X →                     Eq (c (instHMul.hMul 12 r)) X →                       Eq (c (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 6))) X.not →                         Eq (c (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 6))) X.not →                           Eq (c (instHMul.hMul 9 r)) X",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.length_expand": "∀ (l : List (Prod Nat Nat)), Eq (ReciprocalRadoOddPrimePowerBounds.OddUpper.expand l).length (List.map Prod.fst l).sum",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.mainStatement": "ReciprocalRadoOddPrimePowerBounds.MainStatement",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.mem_expand": "∀ {l : List (Prod Nat Nat)} {d : Nat},   List.instMembership.mem (ReciprocalRadoOddPrimePowerBounds.OddUpper.expand l) d →     Exists fun p => And (List.instMembership.mem l p) (Eq p.snd d)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.nae2": "∀ {k N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →     ∀ {y m₁ d₁ m₂ d₂ : Nat},       Eq (instHAdd.hAdd m₁ m₂) k →         And (instLENat.le 1 y) (instLENat.le y N) →           And (instLENat.le 1 d₁) (instLENat.le d₁ N) →             And (instLENat.le 1 d₂) (instLENat.le d₂ N) →               ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 y m₁ d₁ m₂ d₂ →                 Not (And (Eq (c d₁) (c y)) (Eq (c d₂) (c y)))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.nae4": "∀ {k N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →     ∀ {y m₁ d₁ m₂ d₂ m₃ d₃ m₄ d₄ : Nat},       Eq (instHAdd.hAdd m₁ (instHAdd.hAdd m₂ (instHAdd.hAdd m₃ m₄))) k →         And (instLENat.le 1 y) (instLENat.le y N) →           And (instLENat.le 1 d₁) (instLENat.le d₁ N) →             And (instLENat.le 1 d₂) (instLENat.le d₂ N) →               And (instLENat.le 1 d₃) (instLENat.le d₃ N) →                 And (instLENat.le 1 d₄) (instLENat.le d₄ N) →                   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id4 y m₁ d₁ m₂ d₂ m₃ d₃ m₄ d₄ →                     Not (And (Eq (c d₁) (c y)) (And (Eq (c d₂) (c y)) (And (Eq (c d₃) (c y)) (Eq (c d₄) (c y)))))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.not_all_equal": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le         (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 7))         N →       ∀ {X : Bool}, Eq (c 2) X → Eq (c 3) X → Eq (c 4) X → False",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.odd_upper": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       ReciprocalRadoOddPrimePowerBounds.Forces k         (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.one_le_half45": "∀ (s : Nat), instLENat.le 1 (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.prop2_board_odd": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) → And (Eq (c 3) (c 4)) (Ne (c 3) (c 2))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.remark26_odd": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →             And (Eq (c (instHMul.hMul 3 k)) (c 2))               (And (Eq (c (instHMul.hMul (instHMul.hMul 2 k) (instHAdd.hAdd k 1))) (c 2))                 (And (Eq (c (instHPow.hPow (instHAdd.hAdd k 1) 2)) (c 2))                   (And                     (∀ (m : Nat),                       Eq (instHMul.hMul 2 m) (instHMul.hMul (instHAdd.hAdd k 1) (instHAdd.hAdd k 3)) → Eq (c m) (c 2))                     (And (Eq (c (instHMul.hMul 3 (instHAdd.hAdd k 1))) (c 2))                       (And (Eq (c (instHMul.hMul 2 k)) (c 3))                         (And (Eq (c (instHMul.hMul 2 (instHAdd.hAdd k 1))) (c 3)) (Eq (c 6) (c 3))))))))",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.sum_expand": "∀ (l : List (Prod Nat Nat)),   Eq (List.map (fun d => instHDiv.hDiv 1 d.cast) (ReciprocalRadoOddPrimePowerBounds.OddUpper.expand l)).sum     (List.map (fun p => instHDiv.hDiv p.fst.cast p.snd.cast) l).sum",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.two_mul_half45": "∀ (s : Nat),   Eq (instHMul.hMul 2 (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s))     (instHMul.hMul (instHAdd.hAdd s 4) (instHAdd.hAdd s 5))"
-    },
-    "verify_axiom_queries_count": 98,
-    "trusted_definition_surface": [
-      "ReciprocalRadoOddPrimePowerBounds.F2Statement (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.Forces (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.IsEStar (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.IsF2 (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.IsSolution (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.MainStatement (ReciprocalRadoOddPrimePowerBounds.Defs)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 (ReciprocalRadoOddPrimePowerBounds.OddUpper)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (ReciprocalRadoOddPrimePowerBounds.OddUpper)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.Id4 (ReciprocalRadoOddPrimePowerBounds.OddUpper)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.expand (ReciprocalRadoOddPrimePowerBounds.OddUpper)",
-      "ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 (ReciprocalRadoOddPrimePowerBounds.OddUpper)"
-    ],
-    "custom_definition_count": 14,
-    "spec_comparator_checked": 17,
-    "spec_comparator_theorems_checked": 10,
-    "spec_comparator_definitions_checked": 7,
-    "spec_helpers_compared": [],
-    "spec_mismatches": []
-  },
-  "kernel_fidelity": {
-    "ok": true,
-    "errors": [],
-    "spec_module": "Challenge",
-    "statements": {
-      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∀ (k : ℕ), Odd k → 7 ≤ k → ReciprocalRadoOddPrimePowerBounds.Forces k (3 * k ^ 2 + 3 * k)",
-      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∀ (k : ℕ), Odd k → 7 ≤ k → ∀ (n : ℕ), 3 * k ^ 2 + 3 * k ≤ n → ReciprocalRadoOddPrimePowerBounds.Forces k n",
-      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∀ (k N : ℕ), Odd k → 7 ≤ k → 3 * k ^ 2 ≤ N → ∀ (c : ℕ → Bool), ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c → c 3 = c 4 ∧ c 3 ≠ c 2",
-      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∀ (k N : ℕ), Odd k → 7 ≤ k → 3 * k ^ 2 ≤ N → ∀ (c : ℕ → Bool), ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c → c (3 * k) = c 2 ∧ c (2 * k * (k + 1)) = c 2 ∧ c ((k + 1) ^ 2) = c 2 ∧ (∀ (m : ℕ), 2 * m = (k + 1) * (k + 3) → c m = c 2) ∧ c (3 * (k + 1)) = c 2 ∧ c (2 * k) = c 3 ∧ c (2 * (k + 1)) = c 3 ∧ c 6 = c 3",
-      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∀ (k n : ℕ), 3 ≤ k → n < 3 * k ^ 2 → ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
-      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∀ (k n : ℕ), Odd k → IsPrimePow k → n ≤ 3 * k ^ 2 → ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
-      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∀ (k : ℕ), Odd k → IsPrimePow k → ∃ (e : ℕ), ReciprocalRadoOddPrimePowerBounds.IsEStar k e ∧ ∀ n < 3 * k ^ 2 + e, ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∀ (k : ℕ), Odd k → 7 ≤ k → (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∀ (k : ℕ), Odd k → IsPrimePow k → 7 ≤ k → (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 + 1 ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∀ (k : ℕ), Odd k → IsPrimePow k → 7 ≤ k → (∃! e : ℕ, ReciprocalRadoOddPrimePowerBounds.IsEStar k e) ∧ (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (e n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsEStar k e → ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 + e ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k"
-    },
-    "statement_sha256": {
-      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "30f07b8453561395b49366a436ea94a2cefed313a0a854b42f80ef232af3c409",
-      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "9eeee6c5f472179c98aa0aa6633e9c9b65f71e5b1d4d45fbfbf4b2e738539012",
-      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "821b0b3bfa736a92bf4fb73a93516086a06c049d39eb8154fc3b1c87a93d2dc7",
-      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "1267661f38c8832ca36399e42717a37beee61b0204e5c2fbc80076d76129f8e6",
-      "ReciprocalRadoOddPrimePowerBounds.lower_general": "393991f5f1f967769316550477d38ba6b2eb095b5011447a877e470263441601",
-      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "93db37385c31f460268588978a51af834adf816b40765b8a9c22af5e01243376",
-      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "23835c69913a152b5cfb07581a12f48f4315c9c36a9dacc459be245d491ac37d",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "bee406bea760881bde1c8ef23c1b3af4168f8ccd73dd90dab41fa4e328059292",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "b83378b8a6db44f2969189879b0c12fc4a663fdca5d260d631eff227be311036",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "07a213bf8cc3a9cd1290adbe3939b6aab60bceb6d6a59cc6525666a5523cc39f"
-    },
-    "binders": {
-      "ReciprocalRadoOddPrimePowerBounds.odd_upper": 4,
-      "ReciprocalRadoOddPrimePowerBounds.f2_upper": 6,
-      "ReciprocalRadoOddPrimePowerBounds.prop2_board": 7,
-      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": 7,
-      "ReciprocalRadoOddPrimePowerBounds.lower_general": 4,
-      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": 5,
-      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": 3,
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": 3,
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": 4,
-      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": 4
-    },
-    "witness_coverage": {
-      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "required",
-      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "required",
-      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "required",
-      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "required",
-      "ReciprocalRadoOddPrimePowerBounds.lower_general": "required",
-      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "required",
-      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "required",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "required",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "required",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "required"
-    },
-    "nonvacuity": {
-      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (c : ℕ → Bool), True",
-      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (n : ℕ) (_ : 3 * k ^ 2 + 3 * k ≤ n) (c : ℕ → Bool), True",
-      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True",
-      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True",
-      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∃ (k : ℕ) (n : ℕ) (_ : 3 ≤ k) (_ : n < 3 * k ^ 2), True",
-      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∃ (k : ℕ) (n : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : n ≤ 3 * k ^ 2), True",
-      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k), True",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k), True",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True",
-      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True"
-    },
-    "witnesses": {
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.f2_upper": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.lower_general": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.odd_upper": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.prop2_board": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous"
-      ],
-      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous"
-      ]
-    },
-    "surface": [
-      "ReciprocalRadoOddPrimePowerBounds.Forces",
-      "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution",
-      "ReciprocalRadoOddPrimePowerBounds.IsSolution",
-      "ReciprocalRadoOddPrimePowerBounds.IsEStar",
-      "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness",
-      "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
-      "ReciprocalRadoOddPrimePowerBounds.IsF2"
-    ],
-    "domain_model_surface": [
-      "ReciprocalRadoOddPrimePowerBounds.Forces",
-      "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution",
-      "ReciprocalRadoOddPrimePowerBounds.IsSolution",
-      "ReciprocalRadoOddPrimePowerBounds.IsEStar",
-      "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness",
-      "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
-      "ReciprocalRadoOddPrimePowerBounds.IsF2"
-    ],
-    "footguns": [
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "ReciprocalRadoOddPrimePowerBounds.IsSolution",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      }
-    ],
-    "orphan_instances": [],
-    "sanity_theorems": [
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k11_close",
-        "statement": "ReciprocalRadoOddPrimePowerBounds.IsSolution 11 363 22 ![264, 264, 198, 198, 360, 360, 360, 360, 180, 180, 180]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_k7_e2",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 2 ![140, 140, 150, 150, 150, 150, 150]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k7",
-        "statement": "ReciprocalRadoOddPrimePowerBounds.IsSolution 7 150 21 ![140, 140, 150, 150, 150, 150, 150]"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous",
-        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (c : ℕ → Bool), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsF2"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k1_N2",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsF2 1 2"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous",
-        "statement": "∃ (k : ℕ) (n : ℕ) (_ : 3 ≤ k) (_ : n < 3 * k ^ 2), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k3_e2",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsEStar 3 2"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k7_N147",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 7 147 fun (n : ℕ) => decide (3 ≤ n ∧ n ≤ 20 ∨ n = 147)"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
-        "statement": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous",
-        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (n : ℕ) (_ : 3 * k ^ 2 + 3 * k ≤ n) (c : ℕ → Bool), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.hasRedTailWitness_k7_e3",
-        "statement": "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 7 3"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous",
-        "statement": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous",
-        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.Forces"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k7_N147",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.Forces 7 147"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.Forces"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k2_N5",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.Forces 2 5"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.hasMono_k7_const",
-        "statement": "∀ (b : Bool), ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 7 150 fun (x : ℕ) => b"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous",
-        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k7_e4",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsEStar 7 4"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsF2"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isF2_k1",
-        "statement": "ReciprocalRadoOddPrimePowerBounds.IsF2 1 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_le2",
-        "statement": "∀ e ≤ 2, ¬ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 3 e"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k2_N5",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 2 5 fun (n : ℕ) => decide (n = 2)"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isRedTailWitness_k7_e3",
-        "statement": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 3 ![140, 140, 150, 150, 150, 150, 150]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous",
-        "statement": "∃ (k : ℕ) (n : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : n ≤ 3 * k ^ 2), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous",
-        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
-        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_hits_3k2",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 3 ![147, 147, 147, 147, 147, 147, 147]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.Forces"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.forces_k1_N1",
-        "statement": "ReciprocalRadoOddPrimePowerBounds.Forces 1 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_e0",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 3 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isSolution_k11_planted",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsSolution 11 363 22 ![264, 264, 264, 198, 360, 360, 360, 360, 180, 180, 180]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsF2"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k2_N5",
-        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsF2 2 5"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
-        ],
-        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isEStar_k3_e3",
-        "statement": "ReciprocalRadoOddPrimePowerBounds.IsEStar 3 3"
-      }
-    ],
-    "definition_tests": {
-      "affirmative": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.forces_k1_N1",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.hasMono_k7_const",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.hasRedTailWitness_k7_e3",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.isEStar_k3_e3",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.isF2_k1",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.isRedTailWitness_k7_e3",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k11_close",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k7"
-      ],
-      "negative": [
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k2_N5",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k7_N147",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k2_N5",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k7_N147",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_e0",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_le2",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k3_e2",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k7_e4",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k1_N2",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k2_N5",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_hits_3k2",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_k7_e2",
-        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isSolution_k11_planted"
-      ]
-    }
   },
   "target": "ReciprocalRadoOddPrimePowerBounds",
   "spec_file": "Challenge.lean",
@@ -1505,6 +795,717 @@
     "positive_tests": 8,
     "negative_tests": 13,
     "errors": []
+  },
+  "declarations_verified": 98,
+  "axioms_stdout_sha256": "848f259d428dcb940b994daaa23affed4e1413ce65e19e6812cdcfa288767de4",
+  "kernel_audit": {
+    "custom_definition_count": 14,
+    "ok": true,
+    "spec_comparator_checked": 17,
+    "spec_comparator_definitions_checked": 7,
+    "spec_comparator_theorems_checked": 10,
+    "spec_helpers_compared": [],
+    "spec_mismatches": [],
+    "theorem_types": {
+      "ReciprocalRadoOddPrimePowerBounds.Forces.mono": "∀ {k N M : Nat},   ReciprocalRadoOddPrimePowerBounds.Forces k N → instLENat.le N M → ReciprocalRadoOddPrimePowerBounds.Forces k M",
+      "ReciprocalRadoOddPrimePowerBounds.IsEStar.unique": "∀ {k e₁ e₂ : Nat},   ReciprocalRadoOddPrimePowerBounds.IsEStar k e₁ → ReciprocalRadoOddPrimePowerBounds.IsEStar k e₂ → Eq e₁ e₂",
+      "ReciprocalRadoOddPrimePowerBounds.IsF2.unique": "∀ {k n₁ n₂ : Nat}, ReciprocalRadoOddPrimePowerBounds.IsF2 k n₁ → ReciprocalRadoOddPrimePowerBounds.IsF2 k n₂ → Eq n₁ n₂",
+      "ReciprocalRadoOddPrimePowerBounds.IsSolution.mono": "∀ {k N M y : Nat} {x : Fin k → Nat},   ReciprocalRadoOddPrimePowerBounds.IsSolution k N y x →     instLENat.le N M → ReciprocalRadoOddPrimePowerBounds.IsSolution k M y x",
+      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.exists_unique_isEStar": "∀ (k : Nat), ExistsUnique fun e => ReciprocalRadoOddPrimePowerBounds.IsEStar k e",
+      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.lower_general_proof": "∀ (k n : Nat),   instLENat.le 3 k →     instLTNat.lt n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
+      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.lower_odd_prime_power_proof": "∀ (k n : Nat),   Odd k →     IsPrimePow k →       instLENat.le n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
+      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.lower_red_tail_proof": "∀ (k : Nat),   Odd k →     IsPrimePow k →       Exists fun e =>         And (ReciprocalRadoOddPrimePowerBounds.IsEStar k e)           (∀ (n : Nat),             instLTNat.lt n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) e) →               Not (ReciprocalRadoOddPrimePowerBounds.Forces k n))",
+      "ReciprocalRadoOddPrimePowerBounds.LowerBounds.not_forces_red_tail_range": "∀ {k E n : Nat},   Odd k →     IsPrimePow k →       instLTNat.lt E k →         (∀ (e' : Nat),             instLENat.le 1 e' → instLENat.le e' E → Not (ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness k e')) →           instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) E) →             Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.B1": "∀ (s q : Nat),   instLTNat.lt 0 q →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 2 q) 1 (instHMul.hMul 3 q)       (instHAdd.hAdd (instHMul.hMul 2 s) 6) (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.B2": "∀ (s q : Nat),   instLTNat.lt 0 q →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 q) 1 (instHMul.hMul 4 q)       (instHAdd.hAdd (instHMul.hMul 2 s) 6) (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.B3": "∀ (s q : Nat),   instLTNat.lt 0 q →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 6 q) 2       (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd (instHMul.hMul 2 s) 5)       (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.B4": "∀ (s q : Nat),   instLTNat.lt 0 q →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 8 q) (instHAdd.hAdd s 2)       (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd s 5)       (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.Cprime": "∀ (s q : Nat),   instLTNat.lt 0 q →     ∀ {b d e : Nat},       Eq (instHAdd.hAdd b (instHAdd.hAdd s 5)) (instHMul.hMul 3 q) →         Eq (instHAdd.hAdd d (instHMul.hMul 6 q)) (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) →           Eq (instHAdd.hAdd e (instHAdd.hAdd s 4)) (instHMul.hMul 3 q) →             ReciprocalRadoOddPrimePowerBounds.OddUpper.Id4 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) 2               (instHMul.hMul (instHMul.hMul 8 q) (instHAdd.hAdd (instHMul.hMul 2 s) 7)) b               (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 7)) d               (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) e               (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D1": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 7) 3     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 4) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D10": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 10)) 1     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd (instHMul.hMul 2 s) 10))     (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D11": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 10))     (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D12": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D13": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 3)     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd s 4)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D14": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 7) 1     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd s 3))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D15": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd s 5) 1 (instHAdd.hAdd (instHMul.hMul 2 s) 8)     (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D16": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 (instHAdd.hAdd (instHMul.hMul 2 s) 10)     (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 7) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D17": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 3)     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd s 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D18": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 8) 3     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd s 4)) (instHAdd.hAdd s 4)) (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D19": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd s 4) 2     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 5)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D2": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7))     (instHAdd.hAdd s 3) (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd s 3))     (instHAdd.hAdd s 4)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D20": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd s 4) 3     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 4) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D21": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 3 (instHAdd.hAdd s 3) (instHMul.hMul 3 (instHAdd.hAdd s 4))     (instHAdd.hAdd s 4) (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd s 4)) (instHAdd.hAdd s 4))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D22": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 2)     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd s 5)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd s 5))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D23": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd s 5) 3     (instHMul.hMul 3 (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s)) (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 8) (instHAdd.hAdd s 5))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D24": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 3 (instHAdd.hAdd s 2) (instHMul.hMul 3 (instHAdd.hAdd s 4))     (instHAdd.hAdd s 5) (instHMul.hMul 3 (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D25": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 3)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd s 4)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D26": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 6 (instHAdd.hAdd s 3)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd s 4)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D27": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 2 1 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D28": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd (instHMul.hMul 2 s) 4)     (instHMul.hMul 4 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) 3 (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D29": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 4 (instHAdd.hAdd s 2)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd s 5)     (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D3": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) 2     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 5)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D30": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 2 1 4 (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul 4 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D31": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 3 4 (instHMul.hMul 4 (instHAdd.hAdd (instHMul.hMul 2 s) 6))     (instHAdd.hAdd (instHMul.hMul 2 s) 3) (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D32": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 2 (instHAdd.hAdd s 2)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd s 5) (instHMul.hMul 3 (instHAdd.hAdd s 4))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D33": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 3 2 (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D34": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D35": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 2 1 6 (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D36": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D4": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 (instHAdd.hAdd s 4)) (instHAdd.hAdd s 2)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd s 5) (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 7) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D5": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 6 (instHAdd.hAdd s 2)     (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 5)) (instHAdd.hAdd s 5)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 5)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D6": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) 2     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))     (instHAdd.hAdd (instHMul.hMul 2 s) 5)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 5)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D7": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 8) 1     (instHMul.hMul 3 (instHAdd.hAdd s 4)) (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D8": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 5)) 1     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHAdd.hAdd (instHMul.hMul 2 s) 8))     (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.D9": "∀ (s : Nat),   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHAdd.hAdd (instHMul.hMul 2 s) 10) 1     (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 6)     (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) (instHAdd.hAdd (instHMul.hMul 2 s) 10))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N1": "∀ (s r u : Nat),   instLTNat.lt 0 r →     Eq s (instHMul.hMul 3 u) →       ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 9 r) (instHAdd.hAdd (instHMul.hMul 2 u) 1)         (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) (instHAdd.hAdd (instHMul.hMul 4 u) 6)         (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 6))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N2a": "∀ (s r : Nat),   instLTNat.lt 0 r →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 2 r) 2 (instHMul.hMul 6 r)       (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 5))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N2b": "∀ (s r : Nat),   instLTNat.lt 0 r →     ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 3 r) 2 (instHMul.hMul 8 r)       (instHAdd.hAdd (instHMul.hMul 2 s) 5) (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 5))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N2c": "∀ (s r u : Nat),   instLTNat.lt 0 r →     Eq s (instHAdd.hAdd (instHMul.hMul 3 u) 2) →       ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 9 r) (instHAdd.hAdd (instHMul.hMul 2 u) 1)         (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 5)) (instHAdd.hAdd (instHMul.hMul 4 u) 10)         (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 5))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.N3": "∀ (s r u : Nat),   instLTNat.lt 0 r →     Eq s (instHAdd.hAdd (instHMul.hMul 3 u) 1) →       ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (instHMul.hMul 9 r) (instHAdd.hAdd (instHMul.hMul 2 u) 3)         (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 4 u) 6)         (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 7))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_close": "∀ {a b y x : Bool}, Not (And (Eq a y) (Eq b y)) → Eq a x → Eq b x → Eq y x → False",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_left": "∀ {a b y x : Bool}, Not (And (Eq a y) (Eq b y)) → Eq y x → Eq b x → Eq a x.not",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_ne": "∀ {a y x : Bool}, Ne a y → Eq y x → Eq a x.not",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_ne'": "∀ {a y x : Bool}, Ne a y → Eq a x → Eq y x.not",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_right": "∀ {a b y x : Bool}, Not (And (Eq a y) (Eq b y)) → Eq y x → Eq a x → Eq b x.not",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.bool_tgt": "∀ {a b y x : Bool}, Not (And (Eq a y) (Eq b y)) → Eq a x → Eq b x → Eq y x.not",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.cast_half45": "∀ (s : Nat),   Eq (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s).cast     (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd s.cast 4) (instHAdd.hAdd s.cast 5)) 2)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.chain1": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) N →       ∀ (X : Bool), Eq (c 2) X → Eq (c 3) X → Eq (c 4) X.not → False",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.chain2": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le (instHMul.hMul 6 (instHAdd.hAdd (instHMul.hMul 2 s) 8)) N →       ∀ (X : Bool), Eq (c 2) X → Eq (c 3) X.not → Eq (c 4) X → False",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.chain3": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le         (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 8))         N →       ∀ (X : Bool), Eq (c 2) X.not → Eq (c 3) X → Eq (c 4) X → False",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.close_at": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le         (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 7))         N →       ∀ {q : Nat},         instLENat.le (instHAdd.hAdd (instHMul.hMul 2 s) 10) (instHMul.hMul 6 q) →           instLENat.le (instHMul.hMul 4 q) (instHAdd.hAdd (instHMul.hMul 2 s) 8) →             ∀ {X : Bool},               Eq (c 2) X →                 Eq (c (instHMul.hMul 2 q)) X → Eq (c (instHMul.hMul 3 q)) X → Eq (c (instHMul.hMul 4 q)) X → False",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.e0": "∀ {k N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →     ∀ {a d : Nat}, instLENat.le 1 k → instLENat.le 1 a → Eq d (instHMul.hMul a k) → instLENat.le d N → Ne (c d) (c a)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.exists_level": "∀ (n : Nat),   instLENat.le 8 n →     Exists fun q =>       Exists fun j =>         And (Or (Eq q (instHPow.hPow 2 j)) (Eq q (instHMul.hMul 3 (instHPow.hPow 2 j))))           (And (instLENat.le (instHMul.hMul 4 q) n) (instLTNat.lt n (instHMul.hMul 6 q)))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.f2Statement": "ReciprocalRadoOddPrimePowerBounds.F2Statement",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.hasMono_of_list": "∀ {k N y : Nat} {c : Nat → Bool} (L : List Nat),   Eq L.length k →     And (instLENat.le 1 y) (instLENat.le y N) →       (∀ (d : Nat), List.instMembership.mem L d → And (instLENat.le 1 d) (instLENat.le d N)) →         Eq (instHDiv.hDiv 1 y.cast) (List.map (fun d => instHDiv.hDiv 1 d.cast) L).sum →           (∀ (d : Nat), List.instMembership.mem L d → Eq (c d) (c y)) →             ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.hasMono_of_pairs": "∀ {k N y : Nat} {c : Nat → Bool} (l : List (Prod Nat Nat)),   Eq (List.map Prod.fst l).sum k →     And (instLENat.le 1 y) (instLENat.le y N) →       (∀ (p : Prod Nat Nat), List.instMembership.mem l p → And (instLENat.le 1 p.snd) (instLENat.le p.snd N)) →         Eq (instHDiv.hDiv 1 y.cast) (List.map (fun p => instHDiv.hDiv p.fst.cast p.snd.cast) l).sum →           (∀ (p : Prod Nat Nat), List.instMembership.mem l p → Eq (c p.snd) (c y)) →             ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.id2_of_nat": "∀ {y m₁ d₁ m₂ d₂ : Nat},   instLTNat.lt 0 y →     instLTNat.lt 0 d₁ →       instLTNat.lt 0 d₂ →         Eq (instHMul.hMul d₁ d₂) (instHMul.hMul y (instHAdd.hAdd (instHMul.hMul m₁ d₂) (instHMul.hMul m₂ d₁))) →           ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 y m₁ d₁ m₂ d₂",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.ladder": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     ∀ {X : Bool},       Eq (c 2) X →         Eq (c 3) X →           Eq (c 4) X →             ∀ (j : Nat),               instLENat.le (instHMul.hMul (instHMul.hMul 12 (instHPow.hPow 2 j)) (instHAdd.hAdd (instHMul.hMul 2 s) 6))                   N →                 And (Eq (c (instHMul.hMul 2 (instHPow.hPow 2 j))) X)                   (And (Eq (c (instHMul.hMul 3 (instHPow.hPow 2 j))) X)                     (Eq (c (instHMul.hMul 4 (instHPow.hPow 2 j))) X))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.lemmaB": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     ∀ {q : Nat},       instLTNat.lt 0 q →         instLENat.le (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6)) N →           ∀ {X : Bool},             Eq (c (instHMul.hMul 2 q)) X →               Eq (c (instHMul.hMul 3 q)) X →                 Eq (c (instHMul.hMul 4 q)) X →                   And (Eq (c (instHMul.hMul (instHMul.hMul 6 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))) X.not)                     (And (Eq (c (instHMul.hMul (instHMul.hMul 12 q) (instHAdd.hAdd (instHMul.hMul 2 s) 6))) X.not)                       (And (Eq (c (instHMul.hMul 6 q)) X) (Eq (c (instHMul.hMul 8 q)) X)))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.lemmaN": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     ∀ {r : Nat},       instLTNat.lt 0 r →         instLENat.le (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 7)) N →           ∀ {X : Bool},             Eq (c (instHMul.hMul 2 r)) X →               Eq (c (instHMul.hMul 3 r)) X →                 Eq (c (instHMul.hMul 6 r)) X →                   Eq (c (instHMul.hMul 8 r)) X →                     Eq (c (instHMul.hMul 12 r)) X →                       Eq (c (instHMul.hMul (instHMul.hMul 6 r) (instHAdd.hAdd (instHMul.hMul 2 s) 6))) X.not →                         Eq (c (instHMul.hMul (instHMul.hMul 12 r) (instHAdd.hAdd (instHMul.hMul 2 s) 6))) X.not →                           Eq (c (instHMul.hMul 9 r)) X",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.length_expand": "∀ (l : List (Prod Nat Nat)), Eq (ReciprocalRadoOddPrimePowerBounds.OddUpper.expand l).length (List.map Prod.fst l).sum",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.mainStatement": "ReciprocalRadoOddPrimePowerBounds.MainStatement",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.mem_expand": "∀ {l : List (Prod Nat Nat)} {d : Nat},   List.instMembership.mem (ReciprocalRadoOddPrimePowerBounds.OddUpper.expand l) d →     Exists fun p => And (List.instMembership.mem l p) (Eq p.snd d)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.nae2": "∀ {k N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →     ∀ {y m₁ d₁ m₂ d₂ : Nat},       Eq (instHAdd.hAdd m₁ m₂) k →         And (instLENat.le 1 y) (instLENat.le y N) →           And (instLENat.le 1 d₁) (instLENat.le d₁ N) →             And (instLENat.le 1 d₂) (instLENat.le d₂ N) →               ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 y m₁ d₁ m₂ d₂ →                 Not (And (Eq (c d₁) (c y)) (Eq (c d₂) (c y)))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.nae4": "∀ {k N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →     ∀ {y m₁ d₁ m₂ d₂ m₃ d₃ m₄ d₄ : Nat},       Eq (instHAdd.hAdd m₁ (instHAdd.hAdd m₂ (instHAdd.hAdd m₃ m₄))) k →         And (instLENat.le 1 y) (instLENat.le y N) →           And (instLENat.le 1 d₁) (instLENat.le d₁ N) →             And (instLENat.le 1 d₂) (instLENat.le d₂ N) →               And (instLENat.le 1 d₃) (instLENat.le d₃ N) →                 And (instLENat.le 1 d₄) (instLENat.le d₄ N) →                   ReciprocalRadoOddPrimePowerBounds.OddUpper.Id4 y m₁ d₁ m₂ d₂ m₃ d₃ m₄ d₄ →                     Not (And (Eq (c d₁) (c y)) (And (Eq (c d₂) (c y)) (And (Eq (c d₃) (c y)) (Eq (c d₄) (c y)))))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.not_all_equal": "∀ {s N : Nat} {c : Nat → Bool},   Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (instHAdd.hAdd (instHMul.hMul 2 s) 7) N c) →     instLENat.le         (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (instHMul.hMul 2 s) 7)) (instHAdd.hAdd (instHMul.hMul 2 s) 7))         N →       ∀ {X : Bool}, Eq (c 2) X → Eq (c 3) X → Eq (c 4) X → False",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.odd_upper": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       ReciprocalRadoOddPrimePowerBounds.Forces k         (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.one_le_half45": "∀ (s : Nat), instLENat.le 1 (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.prop2_board_odd": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) → And (Eq (c 3) (c 4)) (Ne (c 3) (c 2))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.remark26_odd": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →             And (Eq (c (instHMul.hMul 3 k)) (c 2))               (And (Eq (c (instHMul.hMul (instHMul.hMul 2 k) (instHAdd.hAdd k 1))) (c 2))                 (And (Eq (c (instHPow.hPow (instHAdd.hAdd k 1) 2)) (c 2))                   (And                     (∀ (m : Nat),                       Eq (instHMul.hMul 2 m) (instHMul.hMul (instHAdd.hAdd k 1) (instHAdd.hAdd k 3)) → Eq (c m) (c 2))                     (And (Eq (c (instHMul.hMul 3 (instHAdd.hAdd k 1))) (c 2))                       (And (Eq (c (instHMul.hMul 2 k)) (c 3))                         (And (Eq (c (instHMul.hMul 2 (instHAdd.hAdd k 1))) (c 3)) (Eq (c 6) (c 3))))))))",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.sum_expand": "∀ (l : List (Prod Nat Nat)),   Eq (List.map (fun d => instHDiv.hDiv 1 d.cast) (ReciprocalRadoOddPrimePowerBounds.OddUpper.expand l)).sum     (List.map (fun p => instHDiv.hDiv p.fst.cast p.snd.cast) l).sum",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.two_mul_half45": "∀ (s : Nat),   Eq (instHMul.hMul 2 (ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 s))     (instHMul.hMul (instHAdd.hAdd s 4) (instHAdd.hAdd s 5))",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)         (∀ (n : Nat),           ReciprocalRadoOddPrimePowerBounds.IsF2 k n →             And (instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) n)               (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))))",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∀ (k : Nat),   Odd k →     IsPrimePow k →       instLENat.le 7 k →         And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)           (∀ (n : Nat),             ReciprocalRadoOddPrimePowerBounds.IsF2 k n →               And (instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) 1) n)                 (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))))",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∀ (k : Nat),   Odd k →     IsPrimePow k →       instLENat.le 7 k →         And (ExistsUnique fun e => ReciprocalRadoOddPrimePowerBounds.IsEStar k e)           (And (ExistsUnique fun n => ReciprocalRadoOddPrimePowerBounds.IsF2 k n)             (∀ (e n : Nat),               ReciprocalRadoOddPrimePowerBounds.IsEStar k e →                 ReciprocalRadoOddPrimePowerBounds.IsF2 k n →                   And (instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) e) n)                     (instLENat.le n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k)))))",
+      "ReciprocalRadoOddPrimePowerBounds.f2Statement_of_mainStatement": "ReciprocalRadoOddPrimePowerBounds.MainStatement → ReciprocalRadoOddPrimePowerBounds.F2Statement",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       ∀ (n : Nat),         instLENat.le (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k)) n →           ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∀ (k n : Nat),   instLENat.le 3 k →     instLTNat.lt n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∀ (k n : Nat),   Odd k →     IsPrimePow k →       instLENat.le n (instHMul.hMul 3 (instHPow.hPow k 2)) → Not (ReciprocalRadoOddPrimePowerBounds.Forces k n)",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∀ (k : Nat),   Odd k →     IsPrimePow k →       Exists fun e =>         And (ReciprocalRadoOddPrimePowerBounds.IsEStar k e)           (∀ (n : Nat),             instLTNat.lt n (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) e) →               Not (ReciprocalRadoOddPrimePowerBounds.Forces k n))",
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∀ (k : Nat),   Odd k →     instLENat.le 7 k →       ReciprocalRadoOddPrimePowerBounds.Forces k         (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow k 2)) (instHMul.hMul 3 k))",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) → And (Eq (c 3) (c 4)) (Ne (c 3) (c 2))",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∀ (k N : Nat),   Odd k →     instLENat.le 7 k →       instLENat.le (instHMul.hMul 3 (instHPow.hPow k 2)) N →         ∀ (c : Nat → Bool),           Not (ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c) →             And (Eq (c (instHMul.hMul 3 k)) (c 2))               (And (Eq (c (instHMul.hMul (instHMul.hMul 2 k) (instHAdd.hAdd k 1))) (c 2))                 (And (Eq (c (instHPow.hPow (instHAdd.hAdd k 1) 2)) (c 2))                   (And                     (∀ (m : Nat),                       Eq (instHMul.hMul 2 m) (instHMul.hMul (instHAdd.hAdd k 1) (instHAdd.hAdd k 3)) → Eq (c m) (c 2))                     (And (Eq (c (instHMul.hMul 3 (instHAdd.hAdd k 1))) (c 2))                       (And (Eq (c (instHMul.hMul 2 k)) (c 3))                         (And (Eq (c (instHMul.hMul 2 (instHAdd.hAdd k 1))) (c 3)) (Eq (c 6) (c 3))))))))"
+    },
+    "trusted_definition_surface": [
+      "ReciprocalRadoOddPrimePowerBounds.F2Statement (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.Forces (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.IsEStar (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.IsF2 (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.IsSolution (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.MainStatement (ReciprocalRadoOddPrimePowerBounds.Defs)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.Id1 (ReciprocalRadoOddPrimePowerBounds.OddUpper)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.Id2 (ReciprocalRadoOddPrimePowerBounds.OddUpper)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.Id4 (ReciprocalRadoOddPrimePowerBounds.OddUpper)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.expand (ReciprocalRadoOddPrimePowerBounds.OddUpper)",
+      "ReciprocalRadoOddPrimePowerBounds.OddUpper.half45 (ReciprocalRadoOddPrimePowerBounds.OddUpper)"
+    ],
+    "verify_axiom_queries_count": 98
+  },
+  "kernel_fidelity": {
+    "binders": {
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": 3,
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": 4,
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": 4,
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": 6,
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": 4,
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": 5,
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": 3,
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": 4,
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": 7,
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": 7
+    },
+    "definition_tests": {
+      "affirmative": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.forces_k1_N1",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.hasMono_k7_const",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.hasRedTailWitness_k7_e3",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.isEStar_k3_e3",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.isF2_k1",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.isRedTailWitness_k7_e3",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k11_close",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k7"
+      ],
+      "negative": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k2_N5",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k7_N147",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k2_N5",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k7_N147",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_e0",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_le2",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k3_e2",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k7_e4",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k1_N2",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k2_N5",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_hits_3k2",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_k7_e2",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isSolution_k11_planted"
+      ]
+    },
+    "domain_model_surface": [
+      "ReciprocalRadoOddPrimePowerBounds.Forces",
+      "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution",
+      "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+      "ReciprocalRadoOddPrimePowerBounds.IsEStar",
+      "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness",
+      "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+      "ReciprocalRadoOddPrimePowerBounds.IsF2"
+    ],
+    "errors": [],
+    "footguns": [
+      {
+        "declaration": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "file": "Challenge",
+        "kind": "division_operator",
+        "line": null,
+        "source": "kernel"
+      },
+      {
+        "declaration": "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "file": "Challenge",
+        "kind": "division_operator",
+        "line": null,
+        "source": "kernel"
+      }
+    ],
+    "nonvacuity": {
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k), True",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (n : ℕ) (_ : 3 * k ^ 2 + 3 * k ≤ n) (c : ℕ → Bool), True",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∃ (k : ℕ) (n : ℕ) (_ : 3 ≤ k) (_ : n < 3 * k ^ 2), True",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∃ (k : ℕ) (n : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : n ≤ 3 * k ^ 2), True",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k), True",
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (c : ℕ → Bool), True",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True"
+    },
+    "ok": true,
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k11_close",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsSolution 11 363 22 ![264, 264, 198, 198, 360, 360, 360, 360, 180, 180, 180]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_k7_e2",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 2 ![140, 140, 150, 150, 150, 150, 150]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isSolution_k7",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsSolution 7 150 21 ![140, 140, 150, 150, 150, 150, 150]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (c : ℕ → Bool), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsF2"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k1_N2",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsF2 1 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous",
+        "statement": "∃ (k : ℕ) (n : ℕ) (_ : 3 ≤ k) (_ : n < 3 * k ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k3_e2",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsEStar 3 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k7_N147",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 7 147 fun (n : ℕ) => decide (3 ≤ n ∧ n ≤ 20 ∨ n = 147)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+        "statement": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k) (n : ℕ) (_ : 3 * k ^ 2 + 3 * k ≤ n) (c : ℕ → Bool), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.hasRedTailWitness_k7_e3",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 7 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous",
+        "statement": "∃ (k : ℕ) (N : ℕ) (_ : Odd k) (_ : 7 ≤ k) (_ : 3 * k ^ 2 ≤ N) (c : ℕ → Bool) (_ : ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.Forces"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k7_N147",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.Forces 7 147"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.Forces"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_forces_k2_N5",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.Forces 2 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.hasMono_k7_const",
+        "statement": "∀ (b : Bool), ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 7 150 fun (x : ℕ) => b"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : 7 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isEStar_k7_e4",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsEStar 7 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsF2"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isF2_k1",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsF2 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_le2",
+        "statement": "∀ e ≤ 2, ¬ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 3 e"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasMono_k2_N5",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution 2 5 fun (n : ℕ) => decide (n = 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isRedTailWitness_k7_e3",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 3 ![140, 140, 150, 150, 150, 150, 150]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous",
+        "statement": "∃ (k : ℕ) (n : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : n ≤ 3 * k ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Odd k) (_ : IsPrimePow k) (_ : 7 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isRedTailWitness_hits_3k2",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness 7 3 ![147, 147, 147, 147, 147, 147, 147]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.Forces"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.forces_k1_N1",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.Forces 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_hasRedTailWitness_k3_e0",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness 3 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsSolution"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isSolution_k11_planted",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsSolution 11 363 22 ![264, 264, 264, 198, 360, 360, 360, 360, 180, 180, 180]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsF2"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.not_isF2_k2_N5",
+        "statement": "¬ReciprocalRadoOddPrimePowerBounds.IsF2 2 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ReciprocalRadoOddPrimePowerBounds.IsEStar"
+        ],
+        "name": "ReciprocalRadoOddPrimePowerBounds.Sanity.isEStar_k3_e3",
+        "statement": "ReciprocalRadoOddPrimePowerBounds.IsEStar 3 3"
+      }
+    ],
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "bee406bea760881bde1c8ef23c1b3af4168f8ccd73dd90dab41fa4e328059292",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "b83378b8a6db44f2969189879b0c12fc4a663fdca5d260d631eff227be311036",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "07a213bf8cc3a9cd1290adbe3939b6aab60bceb6d6a59cc6525666a5523cc39f",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "9eeee6c5f472179c98aa0aa6633e9c9b65f71e5b1d4d45fbfbf4b2e738539012",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "393991f5f1f967769316550477d38ba6b2eb095b5011447a877e470263441601",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "93db37385c31f460268588978a51af834adf816b40765b8a9c22af5e01243376",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "23835c69913a152b5cfb07581a12f48f4315c9c36a9dacc459be245d491ac37d",
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "30f07b8453561395b49366a436ea94a2cefed313a0a854b42f80ef232af3c409",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "821b0b3bfa736a92bf4fb73a93516086a06c049d39eb8154fc3b1c87a93d2dc7",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "1267661f38c8832ca36399e42717a37beee61b0204e5c2fbc80076d76129f8e6"
+    },
+    "statements": {
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "∀ (k : ℕ), Odd k → 7 ≤ k → (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "∀ (k : ℕ), Odd k → IsPrimePow k → 7 ≤ k → (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 + 1 ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "∀ (k : ℕ), Odd k → IsPrimePow k → 7 ≤ k → (∃! e : ℕ, ReciprocalRadoOddPrimePowerBounds.IsEStar k e) ∧ (∃! n : ℕ, ReciprocalRadoOddPrimePowerBounds.IsF2 k n) ∧ ∀ (e n : ℕ), ReciprocalRadoOddPrimePowerBounds.IsEStar k e → ReciprocalRadoOddPrimePowerBounds.IsF2 k n → 3 * k ^ 2 + e ≤ n ∧ n ≤ 3 * k ^ 2 + 3 * k",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "∀ (k : ℕ), Odd k → 7 ≤ k → ∀ (n : ℕ), 3 * k ^ 2 + 3 * k ≤ n → ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "∀ (k n : ℕ), 3 ≤ k → n < 3 * k ^ 2 → ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "∀ (k n : ℕ), Odd k → IsPrimePow k → n ≤ 3 * k ^ 2 → ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "∀ (k : ℕ), Odd k → IsPrimePow k → ∃ (e : ℕ), ReciprocalRadoOddPrimePowerBounds.IsEStar k e ∧ ∀ n < 3 * k ^ 2 + e, ¬ReciprocalRadoOddPrimePowerBounds.Forces k n",
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "∀ (k : ℕ), Odd k → 7 ≤ k → ReciprocalRadoOddPrimePowerBounds.Forces k (3 * k ^ 2 + 3 * k)",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "∀ (k N : ℕ), Odd k → 7 ≤ k → 3 * k ^ 2 ≤ N → ∀ (c : ℕ → Bool), ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c → c 3 = c 4 ∧ c 3 ≠ c 2",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "∀ (k N : ℕ), Odd k → 7 ≤ k → 3 * k ^ 2 ≤ N → ∀ (c : ℕ → Bool), ¬ReciprocalRadoOddPrimePowerBounds.HasMonoSolution k N c → c (3 * k) = c 2 ∧ c (2 * k * (k + 1)) = c 2 ∧ c ((k + 1) ^ 2) = c 2 ∧ (∀ (m : ℕ), 2 * m = (k + 1) * (k + 3) → c m = c 2) ∧ c (3 * (k + 1)) = c 2 ∧ c (2 * k) = c 3 ∧ c (2 * (k + 1)) = c 3 ∧ c 6 = c 3"
+    },
+    "surface": [
+      "ReciprocalRadoOddPrimePowerBounds.Forces",
+      "ReciprocalRadoOddPrimePowerBounds.HasMonoSolution",
+      "ReciprocalRadoOddPrimePowerBounds.IsSolution",
+      "ReciprocalRadoOddPrimePowerBounds.IsEStar",
+      "ReciprocalRadoOddPrimePowerBounds.HasRedTailWitness",
+      "ReciprocalRadoOddPrimePowerBounds.IsRedTailWitness",
+      "ReciprocalRadoOddPrimePowerBounds.IsF2"
+    ],
+    "witness_coverage": {
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": "required",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": "required",
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": "required",
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": "required",
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": "required",
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": "required",
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": "required",
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": "required",
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": "required",
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": "required"
+    },
+    "witnesses": {
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.cor3_odd_prime_power": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.cor3_red_tail": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_odd_prime_power_nonvacuous",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.cor3_red_tail_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.f2_upper": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.f2_upper_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.lower_general": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_general_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.lower_odd_prime_power": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_odd_prime_power_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.lower_red_tail": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.lower_red_tail_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.odd_upper": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.odd_upper_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.prop2_board": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous"
+      ],
+      "ReciprocalRadoOddPrimePowerBounds.remark26_forced_colours": [
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.prop2_board_nonvacuous",
+        "ReciprocalRadoOddPrimePowerBounds.Sanity.remark26_forced_colours_nonvacuous"
+      ]
+    }
   },
   "reader_copy_rewrites": {
     "lake-manifest.json": {
